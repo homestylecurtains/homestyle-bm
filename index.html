@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#142b49">
 <title>HomeStyle BM</title>
-<!-- Updated full file: keep the titles map above openPage() to avoid the 'Cannot access titles before initialization' error. -->
 
 <style>
 :root {
@@ -160,6 +158,7 @@ th{color:var(--muted);font-weight:600;background:#fafbfd}
 
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form-grid .field{margin:0}
+.field-hint{font-size:11px;color:var(--muted);margin-top:5px}
 .form-actions{display:flex;gap:10px;margin-top:17px}
 .status{font-size:12px;margin-top:12px}
 .green{color:var(--green)}
@@ -545,6 +544,16 @@ async function renderPeople(table) {
             <label>Notes</label>
             <input id="personNotes" placeholder="Additional notes">
           </div>
+          <div class="field">
+            <label>Opening Balance (₹)</label>
+            <input id="openingBalance" type="number" min="0" step="0.01"
+              value="0" placeholder="Enter previous balance">
+            <div class="field-hint" id="openingBalanceHint"></div>
+          </div>
+          <div class="field">
+            <label>Balance As On</label>
+            <input id="openingBalanceDate" type="date">
+          </div>
         </div>
         <div class="form-actions">
           <button class="action-btn" id="savePerson" type="submit">
@@ -565,33 +574,39 @@ async function renderPeople(table) {
         <table>
           <thead>
             <tr>
-              <th>Name</th><th>Phone</th><th>Address</th><th>Added On</th>
+              <th>Name</th><th>Phone</th><th>Address</th><th>Opening Balance</th><th>Added On</th>
             </tr>
           </thead>
           <tbody id="peopleRows">
-            <tr><td colspan="4" class="empty">Loading...</td></tr>
+            <tr><td colspan="5" class="empty">Loading...</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   `;
 
+  $("openingBalanceHint").textContent = isCustomer
+    ? "Old amount the customer must pay us."
+    : "Old amount we must pay this supplier.";
+
+  $("openingBalanceDate").value = new Date().toISOString().slice(0,10);
+
   async function loadPeople() {
     const tbody = $("peopleRows");
     const {data,error} = await supabase
       .from(table)
-      .select("id,name,phone,address,created_at")
+      .select("id,name,phone,address,opening_balance,created_at")
       .eq("owner_id",currentUser.id)
       .order("created_at",{ascending:false});
 
     if(error) {
-      tbody.innerHTML = `<tr><td colspan="4" class="empty">
+      tbody.innerHTML = `<tr><td colspan="5" class="empty">
         ${escapeHTML(error.message)}</td></tr>`;
       return;
     }
 
     if(!data.length) {
-      tbody.innerHTML = `<tr><td colspan="4" class="empty">
+      tbody.innerHTML = `<tr><td colspan="5" class="empty">
         No ${title.toLowerCase()} added yet.</td></tr>`;
       return;
     }
@@ -601,6 +616,7 @@ async function renderPeople(table) {
         <td><strong>${escapeHTML(person.name)}</strong></td>
         <td>${escapeHTML(person.phone || "-")}</td>
         <td>${escapeHTML(person.address || "-")}</td>
+        <td><strong>${money(person.opening_balance || 0)}</strong></td>
         <td>${person.created_at
           ? new Date(person.created_at).toLocaleDateString("en-IN")
           : "-"}</td>
@@ -625,10 +641,16 @@ async function renderPeople(table) {
       name:$("personName").value.trim(),
       phone:$("personPhone").value.trim() || null,
       address:$("personAddress").value.trim() || null,
-      notes:$("personNotes").value.trim() || null
+      notes:$("personNotes").value.trim() || null,
+      opening_balance:Number($("openingBalance").value || 0),
+      opening_balance_date:$("openingBalanceDate").value || null
     };
 
     try {
+      if(!Number.isFinite(record.opening_balance) || record.opening_balance < 0) {
+        throw new Error("Opening balance must be zero or a positive amount.");
+      }
+
       const {error} = await supabase.from(table).insert(record);
       if(error) throw error;
 

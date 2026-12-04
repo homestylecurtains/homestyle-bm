@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#142b49">
 <title>HomeStyle BM</title>
+<!-- Updated full file: keep the titles map above openPage() to avoid the 'Cannot access titles before initialization' error. -->
 
 <style>
 :root {
@@ -299,7 +300,19 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentUser = null;
 let currentPage = "dashboard";
-
+  
+const titles = {
+  dashboard:"Dashboard",
+  customers:"Customer Management",
+  suppliers:"Supplier Management",
+  orders:"Orders",
+  purchases:"Purchases",
+  expenses:"Expenses",
+  payments:"Payments",
+  cash:"Cash & Bank",
+  rates:"Product Rates",
+  reports:"Business Reports"
+};
 const $ = id => document.getElementById(id);
 
 function escapeHTML(value) {
@@ -405,18 +418,7 @@ $("overlay").addEventListener("click", () => {
   $("overlay").classList.remove("show");
 });
 
-const titles = {
-  dashboard:"Dashboard",
-  customers:"Customer Management",
-  suppliers:"Supplier Management",
-  orders:"Orders",
-  purchases:"Purchases",
-  expenses:"Expenses",
-  payments:"Payments",
-  cash:"Cash & Bank",
-  rates:"Product Rates",
-  reports:"Business Reports"
-};
+
 
 async function openPage(page) {
   currentPage = page;

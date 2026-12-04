@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142b49">
+<title>HomeStyle BM</title>
+
+<style>
+:root {
+  --navy:#142b49;
+  --blue:#2764a5;
+  --bg:#f4f6fa;
+  --white:#fff;
+  --text:#26354a;
+  --muted:#7b8798;
+  --green:#16845b;
+  --red:#d94b55;
+  --border:#e6eaf0;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+button,input {font:inherit}
+button {cursor:pointer}
+.hidden {display:none!important}
+
+.login-screen {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:linear-gradient(135deg,#142b49,#2764a5);
+}
+.login-card {
+  background:white;
+  width:100%;
+  max-width:410px;
+  padding:36px;
+  border-radius:18px;
+  box-shadow:0 15px 50px #0003;
+}
+.logo {
+  width:62px;height:62px;
+  display:grid;place-items:center;
+  margin:auto auto 14px;
+  background:#e9f1fc;
+  color:var(--blue);
+  font-size:25px;
+  font-weight:bold;
+  border-radius:17px;
+}
+.login-card h2{text-align:center;margin:0}
+.subtitle{text-align:center;color:var(--muted);font-size:13px;margin:9px 0 28px}
+.field{margin-bottom:17px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+.field input {
+  width:100%;padding:13px;
+  border:1px solid var(--border);
+  border-radius:8px;outline:none;
+}
+.field input:focus{border-color:var(--blue)}
+.primary-btn {
+  background:var(--blue);
+  color:white;border:0;
+  padding:13px 18px;
+  border-radius:8px;
+  font-weight:600;
+}
+.login-card .primary-btn{width:100%}
+button:disabled{opacity:.6;cursor:not-allowed}
+.message{font-size:13px;margin-top:12px;color:var(--red)}
+.login-footer{text-align:center;font-size:11px;color:var(--muted);margin-top:24px}
+
+.app {min-height:100vh}
+.sidebar {
+  width:245px;
+  background:var(--navy);
+  color:white;
+  position:fixed;
+  inset:0 auto 0 0;
+  padding:22px 15px;
+  overflow-y:auto;
+  z-index:10;
+}
+.brand {padding:5px 12px 28px}
+.brand strong{font-size:21px;display:block}
+.brand small{color:#a9bdd6;letter-spacing:2px;font-size:10px}
+.nav-label{font-size:10px;color:#9eb1c9;padding:14px 12px 8px}
+.nav-btn {
+  display:flex;align-items:center;gap:12px;
+  width:100%;padding:12px;
+  color:#d6e0ed;background:none;border:0;
+  border-radius:8px;text-align:left;margin:3px 0;
+}
+.nav-btn:hover,.nav-btn.active{background:#ffffff20;color:white}
+.nav-icon{width:22px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:35px;border-top:1px solid #ffffff25;padding-top:15px}
+
+.main {margin-left:245px;min-height:100vh}
+.topbar {
+  background:white;
+  padding:17px 27px;
+  display:flex;justify-content:space-between;
+  align-items:center;border-bottom:1px solid var(--border);
+}
+.topbar h3{margin:0;font-size:17px}
+.user-info{font-size:12px;color:var(--muted)}
+.content{padding:27px;max-width:1450px;margin:auto}
+.page-title{margin:0 0 7px;font-size:23px}
+.page-desc{color:var(--muted);font-size:13px;margin:0 0 25px}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:17px;margin-bottom:25px;
+}
+.card {
+  background:white;border:1px solid var(--border);
+  border-radius:12px;padding:20px;
+}
+.card-label{font-size:12px;color:var(--muted)}
+.card-value{font-size:25px;font-weight:700;margin:12px 0 5px}
+.card-note{font-size:11px;color:var(--muted)}
+.panel {
+  background:white;border:1px solid var(--border);
+  border-radius:12px;padding:20px;margin-bottom:20px;
+}
+.panel-head{
+  display:flex;align-items:center;
+  justify-content:space-between;gap:12px;
+  margin-bottom:17px;flex-wrap:wrap;
+}
+.panel-head h3{font-size:16px;margin:0}
+.action-btn{
+  background:var(--blue);color:white;border:0;
+  padding:10px 14px;border-radius:7px;font-size:12px;
+}
+.secondary-btn{
+  background:#edf2f8;color:var(--navy);
+  border:0;padding:10px 14px;border-radius:7px;
+  font-size:12px;
+}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{
+  text-align:left;padding:13px 11px;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
+}
+th{color:var(--muted);font-weight:600;background:#fafbfd}
+.empty{text-align:center;color:var(--muted);padding:35px 10px}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .field{margin:0}
+.form-actions{display:flex;gap:10px;margin-top:17px}
+.status{font-size:12px;margin-top:12px}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.menu-toggle{display:none;background:none;border:0;font-size:22px}
+.overlay{display:none}
+
+@media(max-width:950px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  .sidebar{transform:translateX(-100%);transition:.2s}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .menu-toggle{display:block}
+  .topbar{padding:14px 16px}
+  .content{padding:18px 13px}
+  .cards{gap:10px}
+  .card{padding:14px}
+  .card-value{font-size:21px}
+  .form-grid{grid-template-columns:1fr}
+  .overlay.show{
+    display:block;position:fixed;inset:0;
+    background:#0006;z-index:9;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<section id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="logo">HB</div>
+    <h2>HomeStyle BM</h2>
+    <p class="subtitle">BUSINESS MANAGER</p>
+
+    <form id="loginForm">
+      <div class="field">
+        <label>Email Address</label>
+        <input id="email" type="email" required
+          placeholder="Enter your email">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input id="password" type="password" required
+          placeholder="Enter your password">
+      </div>
+      <button class="primary-btn" id="loginBtn" type="submit">
+        Sign In
+      </button>
+      <div id="loginMessage" class="message"></div>
+    </form>
+    <div class="login-footer">© HomeStyle Curtains</div>
+  </div>
+</section>
+
+<!-- APPLICATION -->
+<section id="appScreen" class="app hidden">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <strong>HomeStyle BM</strong>
+      <small>BUSINESS MANAGER</small>
+    </div>
+
+    <div class="nav-label">MAIN MENU</div>
+    <button class="nav-btn active" data-page="dashboard">
+      <span class="nav-icon">▦</span> Dashboard
+    </button>
+    <button class="nav-btn" data-page="customers">
+      <span class="nav-icon">♙</span> Customers
+    </button>
+    <button class="nav-btn" data-page="suppliers">
+      <span class="nav-icon">♧</span> Suppliers
+    </button>
+
+    <div class="nav-label">BUSINESS</div>
+    <button class="nav-btn" data-page="orders">
+      <span class="nav-icon">▤</span> Orders
+    </button>
+    <button class="nav-btn" data-page="purchases">
+      <span class="nav-icon">▣</span> Purchases
+    </button>
+    <button class="nav-btn" data-page="expenses">
+      <span class="nav-icon">↗</span> Expenses
+    </button>
+    <button class="nav-btn" data-page="payments">
+      <span class="nav-icon">₹</span> Payments
+    </button>
+
+    <div class="nav-label">ACCOUNTS & REPORTS</div>
+    <button class="nav-btn" data-page="cash">
+      <span class="nav-icon">▱</span> Cash & Bank
+    </button>
+    <button class="nav-btn" data-page="rates">
+      <span class="nav-icon">◇</span> Product Rates
+    </button>
+    <button class="nav-btn" data-page="reports">
+      <span class="nav-icon">▥</span> Reports
+    </button>
+
+    <div class="sidebar-bottom">
+      <button class="nav-btn" id="logoutBtn">
+        <span class="nav-icon">⇥</span> Logout
+      </button>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <h3 id="topTitle">Dashboard</h3>
+      </div>
+      <div class="user-info" id="userEmail"></div>
+    </header>
+
+    <div class="content" id="pageContent"></div>
+  </main>
+</section>
+
+<script type="module">
+import { createClient }
+from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+// SUPABASE CONNECTION
+const SUPABASE_URL =
+"https://sqlmqmvotihyodimpjil.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_Qg2-9G-TRIGoinbrKa5KIg_kd5i4zSU";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentUser = null;
+let currentPage = "dashboard";
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function money(value) {
+  return new Intl.NumberFormat("en-IN", {
+    style:"currency",
+    currency:"INR",
+    maximumFractionDigits:2
+  }).format(Number(value || 0));
+}
+
+function showLogin() {
+  $("loginScreen").classList.remove("hidden");
+  $("appScreen").classList.add("hidden");
+}
+
+function showApp(user) {
+  currentUser = user;
+  $("loginScreen").classList.add("hidden");
+  $("appScreen").classList.remove("hidden");
+  $("userEmail").textContent = user.email || "";
+  openPage("dashboard");
+}
+
+// LOGIN
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const btn = $("loginBtn");
+  const message = $("loginMessage");
+
+  btn.disabled = true;
+  btn.textContent = "Signing in...";
+  message.textContent = "";
+
+  try {
+    const {data,error} = await supabase.auth.signInWithPassword({
+      email:$("email").value.trim(),
+      password:$("password").value
+    });
+
+    if(error) throw error;
+    showApp(data.user);
+  } catch(error) {
+    message.textContent = error.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Sign In";
+  }
+});
+
+// SESSION CHECK
+const {data:{session}} = await supabase.auth.getSession();
+
+if(session?.user) {
+  showApp(session.user);
+} else {
+  showLogin();
+}
+
+supabase.auth.onAuthStateChange((event,session) => {
+  if(event === "SIGNED_OUT" || !session) {
+    currentUser = null;
+    showLogin();
+  }
+});
+
+// LOGOUT
+$("logoutBtn").addEventListener("click", async () => {
+  const {error} = await supabase.auth.signOut();
+  if(error) alert(error.message);
+});
+
+// NAVIGATION
+document.querySelectorAll(".nav-btn[data-page]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".nav-btn[data-page]")
+      .forEach(b => b.classList.remove("active"));
+
+    btn.classList.add("active");
+    $("sidebar").classList.remove("open");
+    $("overlay").classList.remove("show");
+
+    openPage(btn.dataset.page);
+  });
+});
+
+$("menuToggle").addEventListener("click", () => {
+  $("sidebar").classList.toggle("open");
+  $("overlay").classList.toggle("show");
+});
+$("overlay").addEventListener("click", () => {
+  $("sidebar").classList.remove("open");
+  $("overlay").classList.remove("show");
+});
+
+const titles = {
+  dashboard:"Dashboard",
+  customers:"Customer Management",
+  suppliers:"Supplier Management",
+  orders:"Orders",
+  purchases:"Purchases",
+  expenses:"Expenses",
+  payments:"Payments",
+  cash:"Cash & Bank",
+  rates:"Product Rates",
+  reports:"Business Reports"
+};
+
+async function openPage(page) {
+  currentPage = page;
+  $("topTitle").textContent = titles[page] || page;
+
+  if(!currentUser) return;
+
+  if(page === "dashboard") await renderDashboard();
+  else if(page === "customers") await renderPeople("customers");
+  else if(page === "suppliers") await renderPeople("suppliers");
+  else renderComingSoon(page);
+}
+
+// DASHBOARD
+async function renderDashboard() {
+  const content = $("pageContent");
+
+  content.innerHTML = `
+    <h2 class="page-title">Business Overview</h2>
+    <p class="page-desc">Welcome to HomeStyle Curtains</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-label">Total Customers</div>
+        <div class="card-value" id="customerCount">-</div>
+        <div class="card-note">Registered customers</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Total Suppliers</div>
+        <div class="card-value" id="supplierCount">-</div>
+        <div class="card-note">Registered suppliers</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Total Orders</div>
+        <div class="card-value" id="orderCount">-</div>
+        <div class="card-note">Recorded orders</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Total Purchases</div>
+        <div class="card-value" id="purchaseCount">-</div>
+        <div class="card-note">Recorded purchases</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Business Management</h3>
+        <button class="secondary-btn" id="refreshBtn">↻ Refresh</button>
+      </div>
+      <p style="font-size:13px;color:#7b8798">
+        Your business account is ready. Start by adding your
+        customers and suppliers.
+      </p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:15px">Quick Access</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:17px">
+        <button class="action-btn" data-go="customers">+ Add Customer</button>
+        <button class="secondary-btn" data-go="suppliers">+ Add Supplier</button>
+      </div>
+    </div>
+  `;
+
+  $("refreshBtn").addEventListener("click", renderDashboard);
+
+  content.querySelectorAll("[data-go]").forEach(button => {
+    button.addEventListener("click", () => {
+      const page = button.dataset.go;
+      document.querySelectorAll(".nav-btn[data-page]")
+        .forEach(b => b.classList.toggle("active",b.dataset.page===page));
+      openPage(page);
+    });
+  });
+
+  const tables = [
+    ["customers","customerCount"],
+    ["suppliers","supplierCount"],
+    ["orders","orderCount"],
+    ["purchases","purchaseCount"]
+  ];
+
+  for(const [table,element] of tables) {
+    const {count,error} = await supabase
+      .from(table)
+      .select("*",{count:"exact",head:true})
+      .eq("owner_id",currentUser.id);
+
+    $(element).textContent = error ? "—" : count;
+    if(error) console.error(table,error);
+  }
+}
+
+// CUSTOMER AND SUPPLIER MANAGEMENT
+async function renderPeople(table) {
+  const isCustomer = table === "customers";
+  const title = isCustomer ? "Customers" : "Suppliers";
+  const content = $("pageContent");
+
+  content.innerHTML = `
+    <h2 class="page-title">${title}</h2>
+    <p class="page-desc">Manage your ${title.toLowerCase()} records.</p>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Add New ${isCustomer ? "Customer" : "Supplier"}</h3>
+      </div>
+
+      <form id="personForm">
+        <div class="form-grid">
+          <div class="field">
+            <label>Name *</label>
+            <input id="personName" required placeholder="Enter name">
+          </div>
+          <div class="field">
+            <label>Phone Number</label>
+            <input id="personPhone" type="tel" placeholder="Phone number">
+          </div>
+          <div class="field">
+            <label>Address</label>
+            <input id="personAddress" placeholder="Address">
+          </div>
+          <div class="field">
+            <label>Notes</label>
+            <input id="personNotes" placeholder="Additional notes">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="action-btn" id="savePerson" type="submit">
+            Save ${isCustomer ? "Customer" : "Supplier"}
+          </button>
+          <button class="secondary-btn" type="reset">Clear</button>
+        </div>
+        <div id="personMessage" class="status"></div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>${title} List</h3>
+        <button class="secondary-btn" id="loadPeople">↻ Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th><th>Phone</th><th>Address</th><th>Added On</th>
+            </tr>
+          </thead>
+          <tbody id="peopleRows">
+            <tr><td colspan="4" class="empty">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  async function loadPeople() {
+    const tbody = $("peopleRows");
+    const {data,error} = await supabase
+      .from(table)
+      .select("id,name,phone,address,created_at")
+      .eq("owner_id",currentUser.id)
+      .order("created_at",{ascending:false});
+
+    if(error) {
+      tbody.innerHTML = `<tr><td colspan="4" class="empty">
+        ${escapeHTML(error.message)}</td></tr>`;
+      return;
+    }
+
+    if(!data.length) {
+      tbody.innerHTML = `<tr><td colspan="4" class="empty">
+        No ${title.toLowerCase()} added yet.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = data.map(person => `
+      <tr>
+        <td><strong>${escapeHTML(person.name)}</strong></td>
+        <td>${escapeHTML(person.phone || "-")}</td>
+        <td>${escapeHTML(person.address || "-")}</td>
+        <td>${person.created_at
+          ? new Date(person.created_at).toLocaleDateString("en-IN")
+          : "-"}</td>
+      </tr>
+    `).join("");
+  }
+
+  $("loadPeople").addEventListener("click",loadPeople);
+
+  $("personForm").addEventListener("submit",async event => {
+    event.preventDefault();
+
+    const button = $("savePerson");
+    const message = $("personMessage");
+
+    button.disabled = true;
+    button.textContent = "Saving...";
+    message.textContent = "";
+
+    const record = {
+      owner_id:currentUser.id,
+      name:$("personName").value.trim(),
+      phone:$("personPhone").value.trim() || null,
+      address:$("personAddress").value.trim() || null,
+      notes:$("personNotes").value.trim() || null
+    };
+
+    try {
+      const {error} = await supabase.from(table).insert(record);
+      if(error) throw error;
+
+      message.className = "status green";
+      message.textContent = `${title.slice(0,-1)} saved successfully.`;
+
+      $("personForm").reset();
+      await loadPeople();
+
+    } catch(error) {
+      message.className = "status red";
+      message.textContent = error.message;
+    } finally {
+      button.disabled = false;
+      button.textContent = `Save ${isCustomer ? "Customer" : "Supplier"}`;
+    }
+  });
+
+  await loadPeople();
+}
+
+// FUTURE MODULES
+function renderComingSoon(page) {
+  const names = {
+    orders:"Order Management",
+    purchases:"Purchase Register",
+    expenses:"Income & Expenses",
+    payments:"Customer & Supplier Payments",
+    cash:"Cash & Bank Management",
+    rates:"Product Purchase & Sales Rates",
+    reports:"Business Reports & Profit Analysis"
+  };
+
+  $("pageContent").innerHTML = `
+    <div class="panel" style="text-align:center;padding:55px 20px">
+      <div style="font-size:38px;color:#2764a5">◇</div>
+      <h2>${escapeHTML(names[page] || "Coming Soon")}</h2>
+      <p style="color:#7b8798;font-size:13px">
+        This module will be added in the next development stage.
+      </p>
+    </div>
+  `;
+}
+
+</script>
+</body>
+</html>

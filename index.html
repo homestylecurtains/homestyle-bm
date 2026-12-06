@@ -249,20 +249,46 @@ async function people(type){
 }
 
 /* ---------- products ---------- */
+const DEFAULT_CATS=["Zebra Blind","Cloth Curtain","Accessories"];
+const STARTER=["Semi Blackout", "Dimout Regular", "Dimout Colors", "Dimout 10CM", "Dimout 10CM Colors", "Lining Dimout", "Lining 4 Dimout", "Gradiant Dimout", "Broad Lining", "Triple Board Line Dimout", "Paro Dimout", "Small Trio Dimout", "Dual Shade Dimout", "Esther Dimout", "Multiple Line Dimout", "Matrix Lining 1 Dimout", "Collective Lining Dimout", "Blackout Wide Net", "Banded Blackout N661 Series", "Super Blackout", "H03-Series", "Stella Dimout", "Eco Blackout Roller", "Strip Dimout", "Three Strip Dimout", "Foil Print", "Spiral", "Leaf", "Splash Blackout", "Gradiant Blackout", "Embroidery", "Double Blackout", "Monochrome Blackout", "Wonderful Blackout", "Marble Blackout", "Quadrangle Blackout", "Coluds Dimout", "Pyramid Dimout", "Partition Dimout", "Wave Blackout", "Regular Blackout"];
+const catsOf=list=>[...new Set([...DEFAULT_CATS,...list.map(x=>(x.category||"").trim()).filter(Boolean)])];
 async function products(){
- const rows=await query("hsbm_products");
- $("pageContent").innerHTML=pageHead("Products & Rates","Price List-ൽ സാധനങ്ങൾ ചേർക്കുക. Purchase, Order ഫോമുകളിൽ ഇവ Smart Dropdown ആയി ലഭിക്കും.")+
- `<div class="panel"><h3 id="productFormTitle">Add Product / Price List Item</h3><form id="productForm"><input type="hidden" id="productId"><div class="form-grid">
- <div class="field"><label for="pname">Product Name *</label><input id="pname" required placeholder="ഉദാ: Zebra Blind"></div>
+ const rows=await query("hsbm_products"),cats=catsOf(rows);
+ rows.sort((a,b)=>String(a.category||"~").localeCompare(String(b.category||"~"))||String(a.name).localeCompare(String(b.name)));
+ const catOpts=cats.map(c=>`<option value="${esc(c)}">`).join("");
+ $("pageContent").innerHTML=pageHead("Products & Rates","Category അനുസരിച്ച് Price List ഉണ്ടാക്കാം. Purchase / Order ഫോമിൽ Category തിരഞ്ഞെടുത്താൽ അതിലെ Items അടുത്ത dropdown-ൽ വരും.")+
+ `<div class="panel"><h3 id="productFormTitle">Add Item to Price List</h3><form id="productForm"><input type="hidden" id="productId"><div class="form-grid">
+ <div class="field"><label for="pcatIn">Category *</label><input id="pcatIn" list="catOptions" required placeholder="Zebra Blind / Cloth Curtain / Accessories"><datalist id="catOptions">${catOpts}</datalist><div class="hint">പുതിയ Category നേരിട്ട് ടൈപ്പ് ചെയ്താൽ മതി.</div></div>
+ <div class="field"><label for="pname">Item Name *</label><input id="pname" required placeholder="ഉദാ: Semi Blackout"></div>
  <div class="field"><label for="unit">Unit</label><input id="unit" list="unitOptions" value="Nos"><datalist id="unitOptions"><option value="Sq.ft"><option value="Meter"><option value="Running Feet"><option value="Nos"><option value="Piece"><option value="Roll"><option value="Set"><option value="Pair"></datalist></div>
- <div></div>${money("buy","Purchase Rate (₹)")}${money("sell","Sales Rate (₹)")}</div>
- <div class="actions"><button class="primary" id="productSave">Save Product</button><button class="secondary" type="button" id="productCancel">Clear / Cancel</button></div><div id="productMsg"></div></form></div>
- <div class="panel"><div class="panel-head"><h3>Product Price List</h3><span class="pill">${rows.length} items</span></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Unit</th><th class="num">Purchase Rate</th><th class="num">Sales Rate</th><th>Actions</th></tr></thead><tbody>
- ${rows.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.unit)}</td><td class="num">${fmt(x.purchase_rate)}</td><td class="num">${fmt(x.sales_rate)}</td><td><div class="actions"><button class="secondary" data-pedit="${x.id}">Edit</button>${delBtn("hsbm_products",x.id)}</div></td></tr>`).join("")||`<tr><td colspan="5" class="empty">No products added</td></tr>`}</tbody></table></div></div>`;
- const reset=()=>{$("productForm").reset();$("productId").value="";$("unit").value="Nos";$("productFormTitle").textContent="Add Product / Price List Item";$("productSave").textContent="Save Product"};
+ ${money("buy","Purchase Rate (₹)")}${money("sell","Sales Rate (₹)")}</div>
+ <div class="actions"><button class="primary" id="productSave">Save Item</button><button class="secondary" type="button" id="productCancel">Clear / Cancel</button></div><div id="productMsg"></div></form></div>
+ <div class="panel"><h3>Starter list ചേർക്കുക</h3><p class="muted" style="margin-top:0">DigiCurt-ലെ ${STARTER.length} Blind fabric പേരുകൾ (Sq.Ft, Rate ഒഴിച്ച്) ഒറ്റയടിക്ക് ചേർക്കാം. ഇതിനകം ഉള്ളവ ഒഴിവാക്കും.</p><div class="actions"><input class="search" id="importCat" list="catOptions" value="Zebra Blind" style="width:240px"><button class="secondary" id="importBtn" type="button">Import ${STARTER.length} items</button></div><div id="importMsg"></div></div>
+ <div class="panel"><div class="panel-head"><h3>Price List</h3><div class="actions"><select class="search" id="catFilter" style="width:210px"><option value="">All categories</option>${cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("")}</select><button class="primary" id="saveRates" type="button">Save All Rates</button><span class="pill">${rows.length} items</span></div></div>
+ <div class="hint" style="margin:-6px 0 10px">Table-ൽ തന്നെ Rate ടൈപ്പ് ചെയ്ത് "Save All Rates" അമർത്തിയാൽ മതി.</div><div id="ratesMsg"></div>
+ <div class="table-wrap"><table><thead><tr><th>Category</th><th>Item</th><th>Unit</th><th>Purchase Rate</th><th>Sales Rate</th><th>Actions</th></tr></thead><tbody id="plBody">
+ ${rows.map(x=>`<tr data-cat="${esc(x.category||"")}"><td>${esc(x.category||"—")}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.unit)}</td><td><input class="money-input rate-in" data-id="${x.id}" data-f="purchase_rate" value="${num(x.purchase_rate)||""}" placeholder="Rate" style="width:105px;padding:7px;border:1px solid var(--border);border-radius:6px"></td><td><input class="money-input rate-in" data-id="${x.id}" data-f="sales_rate" value="${num(x.sales_rate)||""}" placeholder="Rate" style="width:105px;padding:7px;border:1px solid var(--border);border-radius:6px"></td><td><div class="actions"><button class="secondary" data-pedit="${x.id}">Edit</button>${delBtn("hsbm_products",x.id)}</div></td></tr>`).join("")||`<tr><td colspan="6" class="empty">No items added</td></tr>`}</tbody></table></div></div>`;
+ const reset=()=>{$("productForm").reset();$("productId").value="";$("unit").value="Nos";$("productFormTitle").textContent="Add Item to Price List";$("productSave").textContent="Save Item"};
  $("productCancel").onclick=reset;
- $("productForm").onsubmit=async e=>{e.preventDefault();busy(e.target,true);try{const rec={name:$("pname").value.trim(),unit:$("unit").value.trim()||"Nos",purchase_rate:num($("buy").value),sales_rate:num($("sell").value)};const id=$("productId").value;if(id){const {error}=await db.from("hsbm_products").update(rec).eq("id",id).eq("owner_id",user.id);if(error)throw error}else await insert("hsbm_products",rec);await products()}catch(x){msg("productMsg",x.message,false);busy(e.target,false)}};
- $("pageContent").querySelectorAll("[data-pedit]").forEach(b=>b.onclick=()=>{const x=rows.find(z=>z.id===b.dataset.pedit);$("productId").value=x.id;$("pname").value=x.name;$("unit").value=x.unit;$("buy").value=num(x.purchase_rate)||"";$("sell").value=num(x.sales_rate)||"";$("productFormTitle").textContent="Edit Product";$("productSave").textContent="Update Product";window.scrollTo({top:0,behavior:"smooth"})});
+ $("catFilter").onchange=()=>{const c=$("catFilter").value;document.querySelectorAll("#plBody tr[data-cat]").forEach(r=>r.classList.toggle("hidden",!!c&&r.dataset.cat!==c))};
+ $("productForm").onsubmit=async e=>{e.preventDefault();busy(e.target,true);try{
+  const rec={category:$("pcatIn").value.trim(),name:$("pname").value.trim(),unit:$("unit").value.trim()||"Nos",purchase_rate:num($("buy").value),sales_rate:num($("sell").value)};
+  if(!rec.category||!rec.name)throw Error("Category-യും Item Name-ഉം നൽകുക.");
+  const id=$("productId").value;
+  if(rows.some(x=>x.id!==id&&(x.category||"").toLowerCase()===rec.category.toLowerCase()&&x.name.toLowerCase()===rec.name.toLowerCase()))throw Error("ഈ Item ഇതിനകം ഈ Category-ൽ ഉണ്ട്.");
+  if(id){const {error}=await db.from("hsbm_products").update(rec).eq("id",id).eq("owner_id",user.id);if(error)throw error}else await insert("hsbm_products",rec);
+  await products()}catch(x){msg("productMsg",x.message,false);busy(e.target,false)}};
+ $("pageContent").querySelectorAll("[data-pedit]").forEach(b=>b.onclick=()=>{const x=rows.find(z=>z.id===b.dataset.pedit);$("productId").value=x.id;$("pcatIn").value=x.category||"";$("pname").value=x.name;$("unit").value=x.unit;$("buy").value=num(x.purchase_rate)||"";$("sell").value=num(x.sales_rate)||"";$("productFormTitle").textContent="Edit Item";$("productSave").textContent="Update Item";window.scrollTo({top:0,behavior:"smooth"})});
+ $("saveRates").onclick=async()=>{const btn=$("saveRates");btn.disabled=true;try{
+  const ch={};document.querySelectorAll(".rate-in").forEach(i=>{const x=rows.find(z=>z.id===i.dataset.id),v=r2(num(i.value));if(x&&v!==r2(num(x[i.dataset.f])))(ch[x.id]=ch[x.id]||{})[i.dataset.f]=v});
+  const ids=Object.keys(ch);if(!ids.length){msg("ratesMsg","മാറ്റങ്ങൾ ഒന്നുമില്ല.",false);btn.disabled=false;return}
+  for(const id of ids){const {error}=await db.from("hsbm_products").update(ch[id]).eq("id",id).eq("owner_id",user.id);if(error)throw error}
+  await products();msg("ratesMsg",ids.length+" item-ന്റെ Rate സേവ് ചെയ്തു.")}catch(x){msg("ratesMsg",x.message,false);btn.disabled=false}};
+ $("importBtn").onclick=async()=>{const btn=$("importBtn"),c=$("importCat").value.trim();if(!c){msg("importMsg","Category നൽകുക.",false);return}btn.disabled=true;try{
+  const have=new Set(rows.filter(x=>(x.category||"").toLowerCase()===c.toLowerCase()).map(x=>x.name.toLowerCase()));
+  const add=STARTER.filter(n=>!have.has(n.toLowerCase())).map(n=>({category:c,name:n,unit:"Sq.Ft",purchase_rate:0,sales_rate:0,owner_id:user.id}));
+  if(!add.length){msg("importMsg","എല്ലാം ഇതിനകം ഉണ്ട്.",false);btn.disabled=false;return}
+  const {error}=await db.from("hsbm_products").insert(add);if(error)throw error;await products()}catch(x){msg("importMsg",x.message,false);btn.disabled=false}};
  bindDelete(products)
 }
 
@@ -276,7 +302,8 @@ async function transactions(kind){
  `<div class="panel"><h3>${purchase?"New Purchase":"New Customer Order"}</h3><form id="f"><div class="form-grid">
  <input type="hidden" id="editId"><div class="field"><label for="person">${purchase?"Supplier":"Customer"} *</label><select id="person" required><option value="">Select</option>${persons.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select></div>
  <div class="field"><label for="date">Date</label><input id="date" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" class="date-input" value="${dmy(today())}" required></div>
- <div class="field"><label for="productSearch">Smart Product Search</label><input id="productSearch" list="productOptions" placeholder="Type or select a product..."><datalist id="productOptions">${productsList.map(x=>`<option value="${esc(x.name)}"></option>`).join("")}</datalist><div class="hint">Price List-ൽ നിന്ന് തിരഞ്ഞെടുക്കാം; പുതിയ പേര് നേരിട്ട് ടൈപ്പ് ചെയ്യാം.</div></div>
+ <div class="field"><label for="pcat">Category</label><select id="pcat"><option value="">All / Select category</option>${catsOf(productsList).map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("")}</select></div>
+ <div class="field"><label for="productSearch">Item (Price List)</label><input id="productSearch" list="productOptions" placeholder="Select or type a new item" autocomplete="off"><datalist id="productOptions"></datalist><div class="hint">Category തിരഞ്ഞെടുത്താൽ അതിലെ Items ഇവിടെ വരും. പുതിയ പേര് നേരിട്ട് ടൈപ്പ് ചെയ്യാം.</div></div>
  <div class="field"><label for="item">Item Name / Work Description</label><input id="item" placeholder="ഉദാ: Zebra Blind / Curtain Work"></div>
  <div class="field"><label for="qty">Quantity</label><input id="qty" type="number" min=".001" step=".001" value="1" required></div>
  <div class="field"><label for="unit">Unit</label><input id="unit" value="Nos"></div>
@@ -296,7 +323,9 @@ async function transactions(kind){
   w.innerHTML=`<div class="field"><label>Cost Category</label><input class="order-cost-category" list="costCategories" placeholder="PVC / Bamboo / Accessories"><datalist id="costCategories"><option>PVC</option><option>Bamboo</option><option>Accessories</option><option>Motor</option><option>Labour</option><option>Installation</option><option>Transport</option><option>Other</option></datalist></div><div class="field"><label>Description</label><input class="order-cost-description" placeholder="Details"></div><div class="field"><label>Cost Amount (₹)</label><input class="order-cost-amount money-input" type="text" inputmode="decimal" placeholder="Enter amount"></div><div class="field" style="grid-column:1/-1;margin:0"><button type="button" class="danger remove-cost">Remove</button></div>`;
   $("costRows").appendChild(w);if(c){w.querySelector(".order-cost-category").value=c.category||"";w.querySelector(".order-cost-description").value=c.description||"";w.querySelector(".order-cost-amount").value=num(c.amount)||""}w.querySelector(".order-cost-amount").addEventListener("input",updateCost);w.querySelector(".remove-cost").onclick=()=>{w.remove();updateCost()}};
  $("qty").oninput=calc;$("rate").oninput=calc;
- $("productSearch").oninput=()=>{const v=$("productSearch").value.trim(),s=productsList.find(x=>x.name.toLowerCase()===v.toLowerCase());if(s){$("item").value=s.name;$("unit").value=s.unit||"Nos";const r=num(purchase?s.purchase_rate:s.sales_rate);$("rate").value=r?r:"";calc()}else if(v)$("item").value=v};
+ const fillOpts=()=>{const c=$("pcat").value;$("productOptions").innerHTML=productsList.filter(x=>!c||x.category===c).map(x=>`<option value="${esc(x.name)}"></option>`).join("")};
+ $("pcat").onchange=()=>{$("productSearch").value="";fillOpts()};fillOpts();
+ $("productSearch").oninput=()=>{const v=$("productSearch").value.trim(),c=$("pcat").value,s=productsList.find(x=>x.name.toLowerCase()===v.toLowerCase()&&(!c||x.category===c));if(s){$("item").value=(s.category?s.category+" - ":"")+s.name;$("unit").value=s.unit||"Nos";const r=num(purchase?s.purchase_rate:s.sales_rate);$("rate").value=r?r:"";calc()}else if(v)$("item").value=(c?c+" - ":"")+v};
  if(!purchase){$("addCost").onclick=()=>addCost();addCost()}
  $("f").onsubmit=async e=>{e.preventDefault();busy(e.target,true);let newId=null;try{
   const personId=$("person").value,total=r2(num($("amount").value)),paid=r2(num($("paid").value));

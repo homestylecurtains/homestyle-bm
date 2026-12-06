@@ -1,121 +1,392 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ml">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#142b49">
+<meta name="theme-color" content="#14302f">
 <title>HomeStyle BM</title>
 <style>
-:root{--navy:#142b49;--blue:#2764a5;--bg:#f4f6fa;--text:#26354a;--muted:#7b8798;--border:#e6eaf0;--green:#16845b;--red:#d94b55}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
-.login-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#142b49,#2764a5)}.login-card{background:white;width:100%;max-width:410px;padding:36px;border-radius:18px}.login-card h2,.login-card p{text-align:center}.login-card input{width:100%;padding:13px;border:1px solid var(--border);border-radius:8px;margin:7px 0 16px}
-.app{min-height:100vh}.sidebar{width:245px;background:var(--navy);color:white;position:fixed;inset:0 auto 0 0;padding:22px 15px;overflow-y:auto;z-index:10}.brand{padding:5px 12px 24px}.brand strong{font-size:21px;display:block}.brand small{color:#a9bdd6;letter-spacing:2px;font-size:10px}.nav-label{font-size:10px;color:#9eb1c9;padding:13px 12px 7px}.nav-btn{display:flex;gap:12px;width:100%;padding:12px;color:#d6e0ed;background:none;border:0;border-radius:8px;text-align:left;margin:3px 0}.nav-btn.active,.nav-btn:hover{background:#ffffff20;color:white}.main{margin-left:245px;min-height:100vh}.topbar{background:white;padding:17px 27px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}.topbar h3{margin:0}.content{padding:25px;max-width:1500px;margin:auto}.page-title{margin:0 0 7px;font-size:23px}.page-desc{color:var(--muted);font-size:13px;margin:0 0 22px}
-.panel,.card{background:white;border:1px solid var(--border);border-radius:12px;padding:19px;margin-bottom:18px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.card-label{font-size:12px;color:var(--muted)}.card-value{font-size:24px;font-weight:700;margin:10px 0}.card-note{font-size:11px;color:var(--muted)}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.panel-head h3{font-size:16px;margin:0}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:7px;background:white}.field textarea{min-height:65px;resize:vertical}.hint{font-size:11px;color:var(--muted);margin-top:5px}
-.primary,.secondary,.danger{border:0;padding:10px 14px;border-radius:7px;font-size:12px}.primary{background:var(--blue);color:white}.secondary{background:#edf2f8;color:var(--navy)}.danger{background:#fff0f0;color:#b4232c}.actions{display:flex;gap:8px;flex-wrap:wrap}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--border);font-size:12px}th{color:var(--muted);background:#fafbfd}.empty{text-align:center;color:var(--muted);padding:28px}.status{font-size:12px;margin-top:10px}.green{color:var(--green)}.red{color:var(--red)}.pill{display:inline-block;border-radius:20px;padding:4px 8px;background:#eef4fc;font-size:11px}.menu-toggle{display:none;background:none;border:0;font-size:22px}.muted{color:var(--muted)}.ledger-delete{white-space:nowrap}.ledger-actions{min-width:85px}
-@media(max-width:950px){.cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.menu-toggle{display:block}.topbar{padding:14px}.content{padding:15px 12px}.form-grid{grid-template-columns:1fr}.cards{gap:9px}.card{padding:13px}.card-value{font-size:20px}}
+:root{--ink:#14302f;--ink2:#1d4443;--accent:#0f6b68;--brass:#b08a3e;--bg:#f2f4f4;--card:#fff;--text:#1f2a2a;--muted:#6b7878;--border:#dde3e3;--green:#13795b;--red:#c23b45;--amber:#9a6b12}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI","Noto Sans Malayalam",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.45}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,var(--ink),var(--ink2) 60%,#2b5a58)}
+.login-card{background:#fff;width:100%;max-width:400px;padding:36px 32px;border-radius:10px;border-top:4px solid var(--brass)}
+.login-card h2{margin:0;text-align:center;color:var(--ink);font-size:24px}.login-card p{text-align:center;margin:4px 0 22px;font-size:12px;letter-spacing:1.5px}
+.login-card label{font-size:12px;font-weight:600}.login-card input{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:6px;margin:6px 0 16px}
+.sidebar{width:248px;background:var(--ink);color:#fff;position:fixed;inset:0 auto 0 0;padding:20px 14px;overflow-y:auto;z-index:10}
+.brand{padding:4px 12px 22px;border-bottom:1px solid #ffffff1f;margin-bottom:6px}.brand strong{font-size:20px;display:block}.brand small{color:#9fbfbd;letter-spacing:2px;font-size:10px}
+.nav-label{font-size:11px;color:#8fb0ae;padding:16px 12px 6px;font-weight:600}
+.nav-btn{display:flex;gap:11px;width:100%;padding:10px 12px;color:#d5e4e3;background:none;border:0;border-left:3px solid transparent;border-radius:6px;text-align:left;margin:2px 0}
+.nav-btn:hover{background:#ffffff14;color:#fff}.nav-btn.active{background:#ffffff1f;color:#fff;border-left-color:var(--brass)}
+.main{margin-left:248px;min-height:100vh}.topbar{background:#fff;padding:14px 26px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+.topbar h3{margin:0;color:var(--ink)}.content{padding:24px;max-width:1500px;margin:auto}
+.page-title{margin:0 0 4px;font-size:22px;color:var(--ink)}.page-desc{color:var(--muted);font-size:13px;margin:0 0 20px}
+.panel,.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.cards .card{margin:0;border-top:3px solid var(--accent)}
+.card.warn{border-top-color:var(--red)}.card.gold{border-top-color:var(--brass)}
+.card-label{font-size:12px;color:var(--muted);font-weight:600}.card-value{font-size:23px;font-weight:700;margin:8px 0 0;color:var(--ink)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.panel-head h3,.panel h3{font-size:16px;margin:0 0 12px;color:var(--ink)}.panel-head h3{margin:0}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 14px}.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:600;margin-bottom:5px}
+.field input,.field select,.field textarea,.search{width:100%;padding:10px 11px;border:1px solid var(--border);border-radius:6px;background:#fff}
+.field input:focus,.field select:focus,.search:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px #0f6b6822}
+.field input[readonly]{background:#f2f4f4;font-weight:700}.hint{font-size:11px;color:var(--muted);margin-top:5px}
+.primary,.secondary,.danger{border:0;padding:9px 15px;border-radius:6px;font-size:13px;font-weight:600}
+.primary{background:var(--accent);color:#fff}.primary:hover{background:#0b5654}.primary:disabled{opacity:.6}.secondary{background:#e8eeee;color:var(--ink)}.secondary:hover{background:#dbe5e5}.danger{background:#fbeaec;color:#a52c35}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--border);font-size:13px}
+th{color:var(--muted);background:#f7f9f9;font-size:12px;font-weight:600;position:sticky;top:0}tbody tr:hover{background:#fafcfc}
+.num{text-align:right}.empty{text-align:center;color:var(--muted);padding:26px}.status{font-size:13px;margin-top:10px}.green{color:var(--green)}.red{color:var(--red)}.muted{color:var(--muted)}
+.pill{display:inline-block;border-radius:20px;padding:3px 10px;background:#e6f0ef;color:var(--ink);font-size:12px;font-weight:600}
+.menu-toggle{display:none;background:none;border:0;font-size:22px}.sub{background:#f7f9f9}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:none}.main{margin-left:0}.menu-toggle{display:block}.topbar{padding:12px 14px}.content{padding:14px 12px}.form-grid{grid-template-columns:1fr}.cards{gap:9px}.card{padding:12px}.card-value{font-size:19px}}
 </style>
 </head>
 <body>
-<section id="loginScreen" class="login-screen"><div class="login-card"><h2>HomeStyle BM</h2><p class="muted">BUSINESS MANAGER</p><form id="loginForm"><label>Email Address</label><input id="email" type="email" required><label>Password</label><input id="password" type="password" required><button class="primary" id="loginBtn" style="width:100%">Sign In</button><div id="loginMessage" class="status red"></div></form></div></section>
+<section id="loginScreen" class="login-screen hidden"><div class="login-card"><h2>HomeStyle BM</h2><p class="muted">BUSINESS MANAGER</p>
+<form id="loginForm"><label for="email">Email address</label><input id="email" type="email" required autocomplete="username"><label for="password">Password</label><input id="password" type="password" required autocomplete="current-password"><button class="primary" id="loginBtn" style="width:100%">Sign in</button><div id="loginMessage" class="status red"></div></form></div></section>
+
 <section id="appScreen" class="app hidden">
 <aside class="sidebar" id="sidebar"><div class="brand"><strong>HomeStyle BM</strong><small>BUSINESS MANAGER</small></div>
 <div class="nav-label">MAIN MENU</div>
 <button class="nav-btn active" data-page="dashboard">▦ Dashboard</button><button class="nav-btn" data-page="customers">♙ Customers</button><button class="nav-btn" data-page="suppliers">♧ Suppliers</button>
-<div class="nav-label">BUSINESS</div><button class="nav-btn" data-page="orders">▤ Orders / Sales</button><button class="nav-btn" data-page="purchases">▣ Purchases</button><button class="nav-btn" data-page="products">◇ Products & Rates</button><button class="nav-btn" data-page="expenses">↗ Expenses</button><button class="nav-btn" data-page="payments">₹ Payments</button>
-<div class="nav-label">ACCOUNTS & REPORTS</div><button class="nav-btn" data-page="cash">▱ Cash & Bank</button><button class="nav-btn" data-page="reports">▥ Reports</button><div style="margin-top:28px;border-top:1px solid #ffffff25;padding-top:12px"><button class="nav-btn" id="logoutBtn">⇥ Logout</button></div></aside>
-<main class="main"><header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="menu-toggle" id="menuToggle">☰</button><h3 id="topTitle">Dashboard</h3></div><div class="muted" id="userEmail" style="font-size:12px"></div></header><div class="content" id="pageContent"></div></main></section>
+<div class="nav-label">BUSINESS</div>
+<button class="nav-btn" data-page="orders">▤ Orders / Sales</button><button class="nav-btn" data-page="purchases">▣ Purchases</button><button class="nav-btn" data-page="products">◇ Products & Rates</button><button class="nav-btn" data-page="expenses">↗ Expenses</button><button class="nav-btn" data-page="payments">₹ Payments</button>
+<div class="nav-label">ACCOUNTS & REPORTS</div>
+<button class="nav-btn" data-page="cash">▱ Cash & Bank</button><button class="nav-btn" data-page="reports">▥ Reports</button>
+<div style="margin-top:26px;border-top:1px solid #ffffff25;padding-top:10px"><button class="nav-btn" id="logoutBtn">⇥ Logout</button></div></aside>
+<main class="main"><header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button><h3 id="topTitle">Dashboard</h3></div><div class="muted" id="userEmail" style="font-size:12px"></div></header><div class="content" id="pageContent"></div></main></section>
+
 <script type="module">
-import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-const SUPABASE_URL="https://sqlmqmvotihyodimpjil.supabase.co";
-const SUPABASE_KEY="sb_publishable_Qg2-9G-TRIGoinbrKa5KIg_kd5i4zSU";
-const db=createClient(SUPABASE_URL,SUPABASE_KEY);
+import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
+const db=createClient("https://sqlmqmvotihyodimpjil.supabase.co","sb_publishable_Qg2-9G-TRIGoinbrKa5KIg_kd5i4zSU");
 let user=null;
 const $=id=>document.getElementById(id);
 const titles={dashboard:"Dashboard",customers:"Customers",suppliers:"Suppliers",orders:"Orders / Sales",purchases:"Purchases",products:"Products & Rates",expenses:"Expenses",payments:"Payments",cash:"Cash & Bank",reports:"Reports"};
 const fmt=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(Number(n||0));
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const today=()=>new Date().toISOString().slice(0,10);
-const msg=(id,text,ok=true)=>{const e=$(id);if(e){e.textContent=text;e.className="status "+(ok?"green":"red")}};
-function showLogin(){ $("loginScreen").classList.remove("hidden");$("appScreen").classList.add("hidden");}
-function showApp(u){user=u;$("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");$("userEmail").textContent=u.email||"";openPage("dashboard");}
-$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginBtn").disabled=true;try{const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;showApp(data.user)}catch(x){$("loginMessage").textContent=x.message}finally{$("loginBtn").disabled=false}});
-const {data:{session}}=await db.auth.getSession();if(session?.user)showApp(session.user);else showLogin();
-db.auth.onAuthStateChange((ev,s)=>{if(ev==="SIGNED_OUT"||!s){user=null;showLogin()}});
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const num=v=>{const n=parseFloat(String(v??"").replace(/,/g,""));return isFinite(n)?n:0};
+const r2=n=>Math.round(n*100)/100;
+const sum=(a,k)=>a.reduce((s,x)=>s+num(x[k]),0);
+const msg=(id,t,ok=true)=>{const e=$(id);if(e){e.textContent=t;e.className="status "+(ok?"green":"red")}};
+const card=(k,v,cls="")=>`<div class="card ${cls}"><div class="card-label">${k}</div><div class="card-value">${v}</div></div>`;
+const pageHead=(t,d)=>`<h2 class="page-title">${t}</h2><p class="page-desc">${d}</p>`;
+const money=(id,label,extra="")=>`<div class="field"><label for="${id}">${label}</label><input id="${id}" class="money-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter amount">${extra}</div>`;
+
+/* ---------- auth & navigation ---------- */
+function showLogin(){user=null;$("loginScreen").classList.remove("hidden");$("appScreen").classList.add("hidden")}
+function showApp(u){user=u;$("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");$("userEmail").textContent=u.email||"";openPage("dashboard")}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginBtn").disabled=true;$("loginMessage").textContent="";try{const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;showApp(data.user)}catch(x){$("loginMessage").textContent=x.message}finally{$("loginBtn").disabled=false}});
+const {data:{session}}=await db.auth.getSession();
+if(session?.user)showApp(session.user);else showLogin();
+db.auth.onAuthStateChange((ev,s)=>{if(ev==="SIGNED_OUT"||!s)showLogin()});
 $("logoutBtn").onclick=async()=>{const {error}=await db.auth.signOut();if(error)alert(error.message)};
 $("menuToggle").onclick=()=>$("sidebar").classList.toggle("open");
 document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav-btn[data-page]").forEach(x=>x.classList.toggle("active",x===b));$("sidebar").classList.remove("open");openPage(b.dataset.page)}));
-document.addEventListener("input",e=>{if(!e.target.matches(".money-input"))return;let v=e.target.value.replace(/[^0-9.]/g,"");const dot=v.indexOf(".");if(dot!==-1)v=v.slice(0,dot+1)+v.slice(dot+1).replace(/\./g,"").slice(0,2);if(v.startsWith("."))v="0"+v;e.target.value=v});
+document.addEventListener("input",e=>{if(!e.target.matches(".money-input"))return;let v=e.target.value.replace(/[^0-9.]/g,"");const d=v.indexOf(".");if(d!==-1)v=v.slice(0,d+1)+v.slice(d+1).replace(/\./g,"").slice(0,2);if(v.startsWith("."))v="0"+v;e.target.value=v});
+
+/* ---------- data helpers ---------- */
 async function query(table,select="*"){const {data,error}=await db.from(table).select(select).eq("owner_id",user.id);if(error)throw error;return data||[]}
-async function insert(table,record){const {error}=await db.from(table).insert({...record,owner_id:user.id});if(error)throw error}
-async function openPage(p){$("topTitle").textContent=titles[p]||p;try{if(p==="dashboard")await dashboard();else if(p==="customers"||p==="suppliers")await people(p);else if(p==="products")await products();else if(p==="purchases")await transactions("purchase");else if(p==="orders")await transactions("sale");else if(p==="payments")await payments();else if(p==="expenses")await expenses();else if(p==="cash")await cash();else if(p==="reports")await reports()}catch(e){$("pageContent").innerHTML=`<div class="panel red">Error: ${esc(e.message)}<p class="muted">SQL migration run ചെയ്തിട്ടുണ്ടെന്ന് ഉറപ്പാക്കുക.</p></div>`;console.error(e)}}
-function pageHead(title,desc){return `<h2 class="page-title">${title}</h2><p class="page-desc">${desc}</p>`}
+async function insert(table,rec){const {error}=await db.from(table).insert({...rec,owner_id:user.id});if(error)throw error}
+async function remove(table,id){const {error}=await db.from(table).delete().eq("id",id).eq("owner_id",user.id);if(error)throw error}
+const busy=(form,on)=>form.querySelectorAll("button").forEach(b=>b.disabled=on);
+function balanceOf(p,bills,pays,type){
+ const key=type==="customer"?"order_id":"purchase_id";
+ const b=bills.filter(y=>y.person_id===p.id),pp=pays.filter(y=>y.party_type===type&&y.party_id===p.id);
+ const legacy=sum(b.filter(y=>!pp.some(v=>v[key]===y.id)),"paid_amount");
+ const billed=sum(b,"total_amount"),paid=r2(sum(pp,"amount")+legacy);
+ return {b,pp,billed,paid,net:r2(num(p.opening_balance)+billed-paid)}
+}
+async function removeBill(purchase,id){
+ const key=purchase?"purchase_id":"order_id";
+ let e=(await db.from("hsbm_payments").delete().eq(key,id).eq("owner_id",user.id)).error;if(e)throw e;
+ if(!purchase){e=(await db.from("hsbm_order_costs").delete().eq("order_id",id).eq("owner_id",user.id)).error;if(e)throw e}
+ await remove(purchase?"hsbm_purchases":"hsbm_orders",id)
+}
+function bindDelete(reload){
+ $("pageContent").querySelectorAll("[data-del-table]").forEach(b=>b.onclick=async()=>{
+  if(!confirm("ഈ രേഖ Delete ചെയ്യണോ? ഇത് തിരികെ ലഭിക്കില്ല."))return;b.disabled=true;
+  try{if(b.dataset.delTable==="bill")await removeBill(b.dataset.purchase==="1",b.dataset.delId);else await remove(b.dataset.delTable,b.dataset.delId);await reload()}
+  catch(err){b.disabled=false;alert("Delete ചെയ്യാൻ കഴിഞ്ഞില്ല: "+err.message)}})
+}
+const delBtn=(table,id,extra="")=>`<button class="danger" data-del-table="${table}" data-del-id="${id}" ${extra}>Delete</button>`;
+
+async function openPage(p){
+ $("topTitle").textContent=titles[p]||p;$("pageContent").innerHTML=`<p class="muted">Loading…</p>`;
+ try{
+  if(p==="dashboard")await dashboard();else if(p==="customers"||p==="suppliers")await people(p);else if(p==="products")await products();
+  else if(p==="purchases")await transactions("purchase");else if(p==="orders")await transactions("sale");else if(p==="payments")await payments();
+  else if(p==="expenses")await expenses();else if(p==="cash")await cash();else if(p==="reports")await reports()
+ }catch(e){$("pageContent").innerHTML=`<div class="panel red">Error: ${esc(e.message)}<p class="muted">SQL migration run ചെയ്തിട്ടുണ്ടെന്ന് ഉറപ്പാക്കുക.</p></div>`;console.error(e)}
+}
+
+/* ---------- print / PDF / WhatsApp ---------- */
+const SHOP="Homestyle Curtains";
+const loadScript=src=>new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=()=>rej(Error("PDF library load ചെയ്യാൻ കഴിഞ്ഞില്ല. Internet പരിശോധിക്കുക."));document.head.appendChild(t)});
+const docHtml=(title,party,boxes,thead,tbody)=>`<div style="width:794px;padding:36px;background:#fff;color:#1f2a2a;font-family:'Segoe UI','Noto Sans Malayalam',Arial,sans-serif;font-size:13px"><div style="display:flex;justify-content:space-between;border-bottom:3px solid #b08a3e;padding-bottom:12px"><div><div style="font-size:22px;font-weight:700;color:#14302f">${SHOP}</div><div style="color:#6b7878">${title}</div></div><div style="text-align:right;color:#6b7878">Date: ${today()}</div></div><div style="margin:14px 0"><b style="font-size:16px">${esc(party.name)}</b><div style="color:#6b7878">${esc(party.phone||"")} ${esc(party.address||"")}</div></div><div style="display:flex;gap:10px">${boxes.map(([k,v])=>`<div style="flex:1;border:1px solid #dde3e3;border-top:3px solid #0f6b68;border-radius:6px;padding:8px 10px"><div style="font-size:11px;color:#6b7878">${k}</div><div style="font-size:16px;font-weight:700">${v}</div></div>`).join("")}</div><table style="width:100%;border-collapse:collapse;min-width:0;margin-top:14px"><thead>${thead}</thead><tbody>${tbody}</tbody></table><div style="margin-top:24px;color:#6b7878;font-size:11px">Generated by HomeStyle BM</div></div>`;
+function askRange(cust,persons,noShow){
+ return new Promise(res=>{
+  const o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:#0008;z-index:50;display:grid;place-items:center;padding:16px";
+  o.innerHTML=`<div class="panel" style="max-width:380px;width:100%;margin:0"><h3>Statement options</h3><div class="field"><label>From date (ഒഴിച്ചിട്ടാൽ തുടക്കം മുതൽ)</label><input type="date" id="rFrom"></div><div class="field"><label>To date</label><input type="date" id="rTo" value="${today()}"></div>${persons?`<div class="field"><label>${cust?"Customer":"Supplier"}</label><select id="rPerson"><option value="">എല്ലാവരും</option>${persons.map(y=>`<option value="${y.id}">${esc(y.name)}</option>`).join("")}</select></div>`:""}<div class="field ${noShow?"hidden":""}"><label>Show</label><select id="rShow"><option value="all">എല്ലാം (${cust?"Orders":"Purchases"} + Payments)</option><option value="bill">${cust?"Orders":"Purchases"} മാത്രം</option><option value="pay">${cust?"Received":"Paid"} Payments മാത്രം</option></select></div><div class="actions"><button class="primary" id="rOk">Continue</button><button class="secondary" id="rNo">Cancel</button></div></div>`;
+  document.body.appendChild(o);
+  const done=v=>{o.remove();res(v)};
+  o.querySelector("#rOk").onclick=()=>done({from:o.querySelector("#rFrom").value,to:o.querySelector("#rTo").value,show:o.querySelector("#rShow").value,person:(o.querySelector("#rPerson")||{}).value||""});
+  o.querySelector("#rNo").onclick=()=>done(null)
+ })
+}
+function statementDoc(x,type,bills,pays,opt={}){
+ const cust=type==="customer",key=cust?"order_id":"purchase_id",{b,pp}=balanceOf(x,bills,pays,type),it=[];
+ b.forEach(y=>{it.push({d:y.entry_date||"",o:1,t:cust?"Order":"Purchase",det:`${y.item_name||"Item"} · ${y.quantity||"-"} ${y.unit||""} × ${fmt(y.rate||0)}`,bill:num(y.total_amount)});if(!pp.some(v=>v[key]===y.id)&&num(y.paid_amount)>0)it.push({d:y.entry_date||"",o:2,t:"Payment",det:"Paid at entry",pay:num(y.paid_amount)})});
+ pp.forEach(v=>it.push({d:v.entry_date||"",o:2,t:"Payment",det:`${v.mode||""} ${v.notes||""}`.trim(),pay:num(v.amount)}));
+ it.sort((a,c)=>String(a.d).localeCompare(String(c.d))||a.o-c.o);
+ const from=opt.from||"",to=opt.to||"",show=opt.show||"all";
+ let run=num(x.opening_balance);
+ it.filter(z=>from&&z.d<from).forEach(z=>{run=r2(run+(z.bill||0)-(z.pay||0))});
+ const bf=run,inr=it.filter(z=>(!from||z.d>=from)&&(!to||z.d<=to));
+ const billed=sum(inr,"bill"),paid=sum(inr,"pay");
+ const th=`<tr><th>Date</th><th>Type</th><th>Details</th><th class="num">${cust?"Order":"Purchase"}</th><th class="num">${cust?"Received":"Paid"}</th><th class="num">Balance</th></tr>`;
+ const rowsH=inr.map(z=>{run=r2(run+(z.bill||0)-(z.pay||0));if(show==="bill"&&!z.bill)return"";if(show==="pay"&&!z.pay)return"";return `<tr><td>${esc(z.d)}</td><td>${z.t}</td><td>${esc(z.det)}</td><td class="num">${z.bill?fmt(z.bill):"-"}</td><td class="num">${z.pay?fmt(z.pay):"-"}</td><td class="num">${fmt(run)}</td></tr>`}).join("");
+ const tb=`<tr><td>${esc(from||x.opening_balance_date||"")}</td><td>${from?"B/F":"Opening"}</td><td>Brought forward</td><td class="num">-</td><td class="num">-</td><td class="num">${fmt(bf)}</td></tr>`+rowsH;
+ const lbl=run>=0?(cust?"Balance Due":"Balance Payable"):"Advance";
+ const period=(from||to)?` (${from||"start"} to ${to||"today"})`:"";
+ const what=show==="bill"?(cust?" - Orders":" - Purchases"):show==="pay"?" - Payments":"";
+ return {html:docHtml((cust?"Customer":"Supplier")+" Statement"+period+what,x,[[from?"Brought Forward":"Opening",fmt(bf)],[cust?"Orders":"Purchases",fmt(billed)],[cust?"Received":"Paid",fmt(paid)],[lbl,fmt(Math.abs(run))]],th,tb),text:`${SHOP}\n${x.name} - Statement${period}${what}\n${lbl}: ${fmt(Math.abs(run))}`}
+}
+function registerDoc(rows,persons,purchase,payRows,opt){
+ const from=opt.from||"",to=opt.to||"",pid=opt.person||"",party=persons.find(y=>y.id===pid)||{name:purchase?"All suppliers":"All customers"};
+ const list=rows.filter(x=>(!from||x.entry_date>=from)&&(!to||x.entry_date<=to)&&(!pid||x.person_id===pid)).sort((a,c)=>String(a.entry_date).localeCompare(String(c.entry_date)));
+ const paidOf=x=>payRows.filter(v=>purchase?v.purchase_id===x.id:v.order_id===x.id).reduce((a,v)=>a+num(v.amount),num(x.paid_amount));
+ let T=0,P=0;
+ const tb=list.map(x=>{const pd=paidOf(x);T+=num(x.total_amount);P+=pd;return `<tr><td>${esc(x.entry_date)}</td><td>${esc(persons.find(y=>y.id===x.person_id)?.name||"-")}</td><td>${esc(x.item_name)}</td><td class="num">${esc(x.quantity)} ${esc(x.unit||"")}</td><td class="num">${fmt(x.total_amount)}</td><td class="num">${fmt(pd)}</td><td class="num">${fmt(num(x.total_amount)-pd)}</td></tr>`}).join("")||`<tr><td colspan="7">No records</td></tr>`;
+ const th=`<tr><th>Date</th><th>${purchase?"Supplier":"Customer"}</th><th>Item</th><th class="num">Qty</th><th class="num">Total</th><th class="num">${purchase?"Paid":"Received"}</th><th class="num">Balance</th></tr>`;
+ const period=(from||to)?` (${from||"start"} to ${to||"today"})`:"";
+ return {phone:party.phone,html:docHtml((purchase?"Purchase Details":"Order Details")+period,party,[["Total",fmt(T)],[purchase?"Paid":"Received",fmt(P)],["Balance",fmt(T-P)]],th,tb),text:`${SHOP}\n${party.name} - ${purchase?"Purchase":"Order"} details${period}\nTotal: ${fmt(T)}, ${purchase?"Paid":"Received"}: ${fmt(P)}, Balance: ${fmt(T-P)}`}
+}
+function billDoc(x,party,purchase,paid){
+ const bal=r2(num(x.total_amount)-paid),th=`<tr><th>Date</th><th>Item</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Total</th></tr>`;
+ const tb=`<tr><td>${esc(x.entry_date)}</td><td>${esc(x.item_name)}</td><td class="num">${esc(x.quantity)} ${esc(x.unit||"")}</td><td class="num">${fmt(x.rate)}</td><td class="num">${fmt(x.total_amount)}</td></tr>`;
+ return {html:docHtml(purchase?"Purchase Bill":"Order Invoice",party,[["Total",fmt(x.total_amount)],[purchase?"Paid":"Received",fmt(paid)],["Bill Balance",fmt(bal)]],th,tb),text:`${SHOP}\n${purchase?"Purchase":"Order"}: ${x.item_name}\nTotal: ${fmt(x.total_amount)}, Balance: ${fmt(bal)}`}
+}
+function printHtml(html){const w=window.open("","_blank");if(!w){alert("Pop-up allow ചെയ്യുക.");return}w.document.write(`<!doctype html><meta charset="utf-8"><title>${SHOP}</title><style>body{margin:0}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #dde3e3;font-size:12px}th{background:#f7f9f9;color:#6b7878}.num{text-align:right}@page{margin:10mm}</style>${html}`);w.document.close();w.focus();setTimeout(()=>w.print(),400)}
+async function makePdf(html,name){
+ await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+ await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+ const host=document.createElement("div");host.style.cssText="position:fixed;left:-10000px;top:0";host.innerHTML=html;document.body.appendChild(host);
+ try{const cv=await html2canvas(host.firstElementChild,{scale:2,backgroundColor:"#ffffff"});
+  const pdf=new window.jspdf.jsPDF("p","mm","a4"),W=210,H=297,ih=cv.height*W/cv.width,img=cv.toDataURL("image/jpeg",.92);
+  let left=ih,pos=0;pdf.addImage(img,"JPEG",0,pos,W,ih);left-=H;
+  while(left>0){pos-=H;pdf.addPage();pdf.addImage(img,"JPEG",0,pos,W,ih);left-=H}
+  return new File([pdf.output("blob")],name,{type:"application/pdf"})
+ }finally{host.remove()}
+}
+async function sharePdf(file,text,phone){
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text});return}catch(e){if(e.name==="AbortError")return}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+ const d=String(phone||"").replace(/\D/g,""),ph=d.length===10?"91"+d:d;
+ alert("PDF download ആയി. WhatsApp തുറക്കും; അതിൽ PDF attach ചെയ്ത് അയയ്ക്കുക.");
+ window.open(`https://wa.me/${ph}?text=${encodeURIComponent(text)}`,"_blank")
+}
+async function shareDoc(btn,doc,name,phone){const old=btn.textContent;btn.disabled=true;btn.textContent="Preparing…";try{const f=await makePdf(doc.html,name.replace(/[^\w\u0D00-\u0D7F-]+/g,"_")+".pdf");await sharePdf(f,doc.text,phone)}catch(err){alert(err.message||err)}finally{btn.disabled=false;btn.textContent=old}}
+
+/* ---------- dashboard ---------- */
 async function dashboard(){
- const [c,sup,o,p,ex,pay]=await Promise.all([query("customers","id,opening_balance"),query("suppliers","id,opening_balance"),query("hsbm_orders","id,total_amount,paid_amount"),query("hsbm_purchases","id,total_amount,paid_amount"),query("hsbm_expenses","amount"),query("hsbm_payments","party_type,amount")]);
- const custPay=pay.filter(x=>x.party_type==="customer").reduce((a,x)=>a+Number(x.amount||0),0),suppPay=pay.filter(x=>x.party_type==="supplier").reduce((a,x)=>a+Number(x.amount||0),0);
- const customerDue=c.reduce((a,x)=>a+Number(x.opening_balance||0),0)+o.reduce((a,x)=>a+Number(x.total_amount||0)-Number(x.paid_amount||0),0)-custPay;
- const supplierDue=sup.reduce((a,x)=>a+Number(x.opening_balance||0),0)+p.reduce((a,x)=>a+Number(x.total_amount||0)-Number(x.paid_amount||0),0)-suppPay;
- $("pageContent").innerHTML=pageHead("Business Overview","Homestyle Curtains – business summary")+`<div class="cards">${card("Customers",c.length)}${card("Suppliers",sup.length)}${card("Sales Orders",o.length)}${card("Purchases",p.length)}${card("Customer Balance Due",fmt(customerDue))}${card("Supplier Balance Due",fmt(supplierDue))}${card("Purchase Total",fmt(p.reduce((a,x)=>a+Number(x.total_amount||0),0)))}${card("Expenses",fmt(ex.reduce((a,x)=>a+Number(x.amount||0),0)))}</div><div class="panel"><b>Quick Access</b><p class="muted">Purchase മാത്രം, Payment മാത്രം, Order മാത്രം, Customer Payment എന്നിവ വേർതിരിച്ച് രേഖപ്പെടുത്താം.</p></div>`
+ const [c,sup,o,p,ex,pay]=await Promise.all([query("customers","id,opening_balance"),query("suppliers","id,opening_balance"),query("hsbm_orders","id,person_id,total_amount,paid_amount"),query("hsbm_purchases","id,person_id,total_amount,paid_amount"),query("hsbm_expenses","amount"),query("hsbm_payments","party_type,party_id,order_id,purchase_id,amount")]);
+ const due=(list,bills,type)=>r2(list.reduce((a,x)=>a+Math.max(0,balanceOf(x,bills,pay,type).net),0));
+ $("pageContent").innerHTML=pageHead("Business Overview","Homestyle Curtains – business summary")+
+ `<div class="cards">${card("Customers",c.length)}${card("Suppliers",sup.length)}${card("Sales Orders",o.length)}${card("Purchases",p.length)}${card("Customer Balance Due",fmt(due(c,o,"customer")),"warn")}${card("Supplier Balance Due",fmt(due(sup,p,"supplier")),"warn")}${card("Purchase Total",fmt(sum(p,"total_amount")),"gold")}${card("Expenses",fmt(sum(ex,"amount")),"gold")}</div>
+ <div class="panel"><b>Quick Access</b><p class="muted">Purchase മാത്രം, Payment മാത്രം, Order മാത്രം, Customer Payment എന്നിവ വേർതിരിച്ച് രേഖപ്പെടുത്താം.</p></div>`
 }
-function card(k,v){return `<div class="card"><div class="card-label">${k}</div><div class="card-value">${v}</div></div>`}
+
+/* ---------- customers / suppliers ---------- */
 async function people(type){
- const customer=type==="customers",table=type,title=customer?"Customer":"Supplier";
- const [rows,bills,pays]=await Promise.all([query(table,"id,name,phone,address,notes,opening_balance,opening_balance_date,created_at"),query(customer?"hsbm_orders":"hsbm_purchases","id,person_id,entry_date,item_name,quantity,unit,rate,total_amount,paid_amount,notes"),query("hsbm_payments","id,party_type,party_id,order_id,purchase_id,entry_date,amount,mode,notes")]);
- $("pageContent").innerHTML=pageHead(title+" Management","പഴയ Opening Balance-ഉം പുതിയ ഇടപാടുകളും ഇവിടെ നിയന്ത്രിക്കാം.")+`<div class="panel"><h3 id="personFormTitle">Add ${title}</h3><form id="personForm"><input type="hidden" id="editId"><div class="form-grid"><div class="field"><label>Name *</label><input id="name" required></div><div class="field"><label>Phone</label><input id="phone"></div><div class="field"><label>Address</label><input id="address"></div><div class="field"><label>Opening Balance (₹)</label><input id="opening" type="number" min="0" step=".01" value="0"><div class="hint">${customer?"Customer നമ്മൾക്ക് നൽകാനുള്ള പഴയ തുക":"നമ്മൾ Supplier-ന് നൽകാനുള്ള പഴയ തുക"}</div></div><div class="field"><label>Balance As On</label><input id="balanceDate" type="date" value="${today()}"></div><div class="field"><label>Notes</label><input id="notes"></div></div><div class="actions"><button class="primary" id="personSave">Save ${title}</button><button class="secondary" type="button" id="personCancel">Clear / Cancel</button></div><div id="formMsg"></div></form></div><div class="panel"><div class="panel-head"><h3>${title} List</h3><span class="pill">${rows.length} records</span></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Opening Balance</th><th>Current Balance</th><th>Balance Date</th><th>Actions</th></tr></thead><tbody>${rows.map(x=>{const partyBills=bills.filter(y=>y.person_id===x.id);const partyPays=pays.filter(y=>y.party_type===(customer?"customer":"supplier")&&y.party_id===x.id);const billTotal=partyBills.reduce((a,y)=>a+Number(y.total_amount||0),0);const paidTotal=partyPays.reduce((a,y)=>a+Number(y.amount||0),0);const legacyPaid=partyBills.filter(y=>!partyPays.some(v=>(customer?v.order_id:v.purchase_id)===y.id)).reduce((a,y)=>a+Number(y.paid_amount||0),0);const net=Number(x.opening_balance||0)+billTotal-paidTotal-legacyPaid;const bal=Math.max(0,net),advance=Math.max(0,-net);return `<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.phone||"-")}</td><td>${fmt(x.opening_balance)}</td><td><b>${fmt(bal)}</b>${advance>0?`<div class="hint green">Advance: ${fmt(advance)}</div>`:""}</td><td>${esc(x.opening_balance_date||"-")}</td><td><div class="actions"><button class="secondary" data-summary="${x.id}">Summary</button><button class="secondary" data-edit="${x.id}">Edit</button><button class="danger" data-delete="${x.id}">Delete</button></div></td></tr>`}).join("")||`<tr><td colspan="6" class="empty">No records</td></tr>`}</tbody></table></div></div>`;
- const reset=()=>{$("personForm").reset();$("editId").value="";$("opening").value="0";$("balanceDate").value=today();$("personFormTitle").textContent="Add "+title;$("personSave").textContent="Save "+title};
+ const customer=type==="customers",table=type,title=customer?"Customer":"Supplier",pt=customer?"customer":"supplier";
+ const [rows,bills,pays]=await Promise.all([query(table,"id,name,phone,address,notes,opening_balance,opening_balance_date"),query(customer?"hsbm_orders":"hsbm_purchases","id,person_id,entry_date,item_name,quantity,unit,rate,total_amount,paid_amount"),query("hsbm_payments","id,party_type,party_id,order_id,purchase_id,entry_date,amount,mode,notes")]);
+ const key=customer?"order_id":"purchase_id";
+ $("pageContent").innerHTML=pageHead(title+" Management","പഴയ Opening Balance-ഉം പുതിയ ഇടപാടുകളും ഇവിടെ നിയന്ത്രിക്കാം.")+
+ `<div class="panel"><h3 id="personFormTitle">Add ${title}</h3><form id="personForm"><input type="hidden" id="editId"><div class="form-grid">
+ <div class="field"><label for="name">Name *</label><input id="name" required></div><div class="field"><label for="phone">Phone</label><input id="phone" inputmode="tel"></div><div class="field"><label for="address">Address</label><input id="address"></div>
+ ${money("opening","Opening Balance (₹)",`<div class="hint">${customer?"Customer നമ്മൾക്ക് നൽകാനുള്ള പഴയ തുക":"നമ്മൾ Supplier-ന് നൽകാനുള്ള പഴയ തുക"}</div>`)}
+ <div class="field"><label for="balanceDate">Balance As On</label><input id="balanceDate" type="date" value="${today()}"></div><div class="field"><label for="notes">Notes</label><input id="notes"></div></div>
+ <div class="actions"><button class="primary" id="personSave">Save ${title}</button><button class="secondary" type="button" id="personCancel">Clear / Cancel</button></div><div id="formMsg"></div></form></div>
+ <div class="panel"><div class="panel-head"><h3>${title} List</h3><div class="actions"><input class="search" id="search" placeholder="Search name / phone" style="width:220px"><span class="pill">${rows.length} records</span></div></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th class="num">Opening Balance</th><th class="num">Current Balance</th><th>Balance Date</th><th>Actions</th></tr></thead><tbody id="peopleBody">
+ ${rows.map(x=>{const {net}=balanceOf(x,bills,pays,pt);return `<tr data-s="${esc((x.name+" "+(x.phone||"")).toLowerCase())}"><td><b>${esc(x.name)}</b></td><td>${esc(x.phone||"-")}</td><td class="num">${fmt(x.opening_balance)}</td><td class="num"><b>${fmt(Math.max(0,net))}</b>${net<0?`<div class="hint green">Advance: ${fmt(-net)}</div>`:""}</td><td>${esc(x.opening_balance_date||"-")}</td><td><div class="actions"><button class="secondary" data-summary="${x.id}">Summary</button><button class="secondary" data-print="${x.id}">Print</button><button class="secondary" data-share="${x.id}">WhatsApp PDF</button><button class="secondary" data-edit="${x.id}">Edit</button><button class="danger" data-delete="${x.id}">Delete</button></div></td></tr>`}).join("")||`<tr><td colspan="6" class="empty">No records</td></tr>`}</tbody></table></div></div>`;
+ $("search").oninput=()=>{const q=$("search").value.trim().toLowerCase();document.querySelectorAll("#peopleBody tr[data-s]").forEach(r=>r.classList.toggle("hidden",!r.dataset.s.includes(q)))};
+ const reset=()=>{$("personForm").reset();$("editId").value="";$("balanceDate").value=today();$("personFormTitle").textContent="Add "+title;$("personSave").textContent="Save "+title};
  $("personCancel").onclick=reset;
- $("personForm").onsubmit=async e=>{e.preventDefault();try{const record={name:$("name").value.trim(),phone:$("phone").value.trim()||null,address:$("address").value.trim()||null,notes:$("notes").value.trim()||null,opening_balance:Number($("opening").value||0),opening_balance_date:$("balanceDate").value||null};const id=$("editId").value;if(id){const {error}=await db.from(table).update(record).eq("id",id).eq("owner_id",user.id);if(error)throw error}else await insert(table,record);await people(type)}catch(x){msg("formMsg",x.message,false)}};
- $("pageContent").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const x=rows.find(z=>z.id===b.dataset.edit);if(!x)return;$("editId").value=x.id;$("name").value=x.name||"";$("phone").value=x.phone||"";$("address").value=x.address||"";$("opening").value=x.opening_balance||0;$("balanceDate").value=x.opening_balance_date||"";$("notes").value=x.notes||"";$("personFormTitle").textContent="Edit "+title;$("personSave").textContent="Update "+title;window.scrollTo({top:0,behavior:"smooth"})});
- $("pageContent").querySelectorAll("[data-summary]").forEach(b=>b.onclick=()=>{const x=rows.find(z=>z.id===b.dataset.summary);if(!x)return;const partyBills=bills.filter(y=>y.person_id===x.id).sort((a,b)=>String(a.entry_date||"").localeCompare(String(b.entry_date||"")));const partyPays=pays.filter(y=>y.party_type===(customer?"customer":"supplier")&&y.party_id===x.id).sort((a,b)=>String(a.entry_date||"").localeCompare(String(b.entry_date||"")));let running=Number(x.opening_balance||0);const ledger=[{date:x.opening_balance_date||"",type:"Opening Balance",detail:"Opening balance brought forward",debit:0,credit:running,amount:running,kind:"opening"}];for(const bill of partyBills){running+=Number(bill.total_amount||0);ledger.push({date:bill.entry_date||"",type:customer?"Order / Invoice":"Purchase",detail:`${bill.item_name||"Item"} · Qty ${bill.quantity||"-"} ${bill.unit||""} · Rate ${fmt(bill.rate||0)}`,debit:0,credit:Number(bill.total_amount||0),amount:Number(bill.total_amount||0),kind:"bill",id:bill.id});const linked=partyPays.filter(v=>(customer?v.order_id:v.purchase_id)===bill.id);if(linked.length){for(const pay of linked){running-=Number(pay.amount||0);ledger.push({date:pay.entry_date||"",type:"Payment",detail:`${pay.mode||""} ${pay.notes||""}`.trim(),debit:Number(pay.amount||0),credit:0,amount:Number(pay.amount||0),kind:"payment",id:pay.id})}}else if(Number(bill.paid_amount||0)>0){running-=Number(bill.paid_amount||0);ledger.push({date:bill.entry_date||"",type:"Payment at entry",detail:"Legacy bill payment",debit:Number(bill.paid_amount),credit:0,amount:Number(bill.paid_amount),kind:"payment"})}}for(const pay of partyPays.filter(v=>!(customer?v.order_id:v.purchase_id))){running-=Number(pay.amount||0);ledger.push({date:pay.entry_date||"",type:"Payment only",detail:`${pay.mode||""} ${pay.notes||""}`.trim(),debit:Number(pay.amount||0),credit:0,amount:Number(pay.amount||0),kind:"payment",id:pay.id})}ledger.sort((a,b)=>String(a.date).localeCompare(String(b.date)));let balance=Number(x.opening_balance||0);const body=ledger.map((z,i)=>{if(i>0){if(z.kind==="bill")balance+=z.amount;else if(z.kind==="payment")balance-=z.amount}const canDelete=z.kind==="bill"||z.kind==="payment";return `<tr><td>${esc(z.date)}</td><td>${esc(z.type)}</td><td>${esc(z.detail)}</td><td>${z.debit?fmt(z.debit):"-"}</td><td>${z.credit?fmt(z.credit):"-"}</td><td><b>${fmt(Math.max(0,Math.round(balance*100)/100))}</b>${balance<0?`<div class="hint green">Advance ${fmt(Math.round(-balance*100)/100)}</div>`:""}</td><td class="ledger-actions">${canDelete&&z.id?`<button type="button" class="danger ledger-delete" data-ledger-delete="${z.kind}" data-id="${z.id}">Delete</button>`:"-"}</td></tr>`}).join("");const billTotal=partyBills.reduce((a,z)=>a+Number(z.total_amount||0),0),paidTotal=partyPays.reduce((a,z)=>a+Number(z.amount||0),0)+partyBills.filter(z=>!partyPays.some(v=>(customer?v.order_id:v.purchase_id)===z.id)).reduce((a,z)=>a+Number(z.paid_amount||0),0),net=Number(x.opening_balance||0)+billTotal-paidTotal;const panel=document.createElement("div");panel.className="panel";panel.id="partySummary";panel.innerHTML=`<div class="panel-head"><h3>${customer?"Customer":"Supplier"} Summary – ${esc(x.name)}</h3><button class="secondary" id="closeSummary">Close Summary</button></div><div class="cards">${card("Opening Balance",fmt(x.opening_balance))}${card(customer?"Total Orders":"Total Purchases",fmt(billTotal))}${card(customer?"Total Received":"Total Paid",fmt(paidTotal))}${card(customer?"Customer Due":"Supplier Payable",fmt(Math.max(0,net)))}${card("Advance",fmt(Math.max(0,-net)))}</div><h4>Complete Transaction Ledger</h4><div class="table-wrap"><table><tr><th>Date</th><th>Type</th><th>Details</th><th>${customer?"Received":"Paid"}</th><th>${customer?"Order Amount":"Purchase Amount"}</th><th>Running Balance</th><th>Action</th></tr>${body||`<tr><td colspan="7" class="empty">No transactions</td></tr>`}</table></div>`;const old=$("partySummary");if(old)old.remove();$("pageContent").insertBefore(panel,$("pageContent").children[1]||null);$("closeSummary").onclick=()=>panel.remove();panel.querySelectorAll("[data-ledger-delete]").forEach(btn=>btn.onclick=async()=>{const kind=btn.dataset.ledgerDelete,id=btn.dataset.id;const label=kind==="bill"?(customer?"Order":"Purchase"):"Payment";if(!confirm(`ഈ ${label} രേഖയും അതുമായി ബന്ധപ്പെട്ട രേഖകളും Delete ചെയ്യണോ? ഇത് തിരികെ ലഭിക്കില്ല.`))return;btn.disabled=true;try{if(kind==="payment"){const {error}=await db.from("hsbm_payments").delete().eq("id",id).eq("owner_id",user.id);if(error)throw error}else{const billPayments=await db.from("hsbm_payments").select("id").eq(customer?"order_id":"purchase_id",id).eq("owner_id",user.id);if(billPayments.error)throw billPayments.error;if((billPayments.data||[]).length){const {error}=await db.from("hsbm_payments").delete().eq(customer?"order_id":"purchase_id",id).eq("owner_id",user.id);if(error)throw error}if(customer){const {error:costError}=await db.from("hsbm_order_costs").delete().eq("order_id",id).eq("owner_id",user.id);if(costError)throw costError}const {error}=await db.from(customer?"hsbm_orders":"hsbm_purchases").delete().eq("id",id).eq("owner_id",user.id);if(error)throw error}await people(type)}catch(err){btn.disabled=false;alert("Delete ചെയ്യാൻ കഴിഞ്ഞില്ല: "+err.message)}});window.scrollTo({top:0,behavior:"smooth"})});
- $("pageContent").querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{const x=rows.find(z=>z.id===b.dataset.delete);if(!x||!confirm(`Delete ${x.name}? This cannot be undone.`))return;try{const {error}=await db.from(table).delete().eq("id",x.id).eq("owner_id",user.id);if(error)throw error;await people(type)}catch(err){alert("ഇടപാടുകൾ ബന്ധിപ്പിച്ചിരിക്കുന്നതിനാൽ Delete തടഞ്ഞു.\n"+err.message)}})
+ $("personForm").onsubmit=async e=>{e.preventDefault();busy(e.target,true);try{
+  const rec={name:$("name").value.trim(),phone:$("phone").value.trim()||null,address:$("address").value.trim()||null,notes:$("notes").value.trim()||null,opening_balance:num($("opening").value),opening_balance_date:$("balanceDate").value||null};
+  if(!rec.name)throw Error("Name നൽകുക.");
+  const id=$("editId").value;
+  if(id){const {error}=await db.from(table).update(rec).eq("id",id).eq("owner_id",user.id);if(error)throw error}else await insert(table,rec);
+  await people(type)}catch(x){msg("formMsg",x.message,false);busy(e.target,false)}};
+ $("pageContent").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const x=rows.find(z=>z.id===b.dataset.edit);if(!x)return;$("editId").value=x.id;$("name").value=x.name||"";$("phone").value=x.phone||"";$("address").value=x.address||"";$("opening").value=num(x.opening_balance)?x.opening_balance:"";$("balanceDate").value=x.opening_balance_date||"";$("notes").value=x.notes||"";$("personFormTitle").textContent="Edit "+title;$("personSave").textContent="Update "+title;window.scrollTo({top:0,behavior:"smooth"})});
+ $("pageContent").querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{const x=rows.find(z=>z.id===b.dataset.delete);if(!x||!confirm(`Delete ${x.name}? This cannot be undone.`))return;try{await remove(table,x.id);await people(type)}catch(err){alert("ഇടപാടുകൾ ബന്ധിപ്പിച്ചിരിക്കുന്നതിനാൽ Delete തടഞ്ഞു.\n"+err.message)}});
+ $("pageContent").querySelectorAll("[data-print],[data-share]").forEach(b=>b.onclick=async()=>{const x=rows.find(z=>z.id===(b.dataset.print||b.dataset.share));if(!x)return;const opt=await askRange(customer);if(!opt)return;const doc=statementDoc(x,pt,bills,pays,opt);if(b.dataset.print)printHtml(doc.html);else shareDoc(b,doc,`${x.name}-statement`,x.phone)});
+ $("pageContent").querySelectorAll("[data-summary]").forEach(b=>b.onclick=()=>{
+  const x=rows.find(z=>z.id===b.dataset.summary);if(!x)return;
+  const {b:pb,pp,billed,paid,net}=balanceOf(x,bills,pays,pt);
+  const items=[];
+  pb.forEach(y=>{items.push({date:y.entry_date||"",o:1,type:customer?"Order / Invoice":"Purchase",detail:`${y.item_name||"Item"} · Qty ${y.quantity||"-"} ${y.unit||""} · Rate ${fmt(y.rate||0)}`,bill:num(y.total_amount),id:y.id,kind:"bill"});
+   if(!pp.some(v=>v[key]===y.id)&&num(y.paid_amount)>0)items.push({date:y.entry_date||"",o:2,type:"Payment at entry",detail:"Legacy bill payment",pay:num(y.paid_amount),kind:"legacy"})});
+  pp.forEach(v=>items.push({date:v.entry_date||"",o:2,type:v[key]?"Payment (bill)":"Payment only",detail:`${v.mode||""} ${v.notes||""}`.trim(),pay:num(v.amount),id:v.id,kind:"payment"}));
+  items.sort((a,b)=>String(a.date).localeCompare(String(b.date))||a.o-b.o);
+  let run=num(x.opening_balance);
+  const body=`<tr class="sub"><td>${esc(x.opening_balance_date||"")}</td><td>Opening Balance</td><td>Brought forward</td><td class="num">-</td><td class="num">${fmt(run)}</td><td class="num"><b>${fmt(Math.max(0,run))}</b></td><td>-</td></tr>`+
+  items.map(z=>{run=r2(run+(z.bill||0)-(z.pay||0));return `<tr><td>${esc(z.date)}</td><td>${esc(z.type)}</td><td>${esc(z.detail)}</td><td class="num">${z.pay?fmt(z.pay):"-"}</td><td class="num">${z.bill?fmt(z.bill):"-"}</td><td class="num"><b>${fmt(Math.max(0,run))}</b>${run<0?`<div class="hint green">Advance ${fmt(-run)}</div>`:""}</td><td>${z.id?(z.kind==="bill"?delBtn("bill",z.id,`data-purchase="${customer?0:1}"`):delBtn("hsbm_payments",z.id)):"-"}</td></tr>`}).join("");
+  const panel=document.createElement("div");panel.className="panel";panel.id="partySummary";
+  panel.innerHTML=`<div class="panel-head"><h3>${title} Summary – ${esc(x.name)}</h3><button class="secondary" id="closeSummary">Close Summary</button></div><div class="cards">${card("Opening Balance",fmt(x.opening_balance))}${card(customer?"Total Orders":"Total Purchases",fmt(billed))}${card(customer?"Total Received":"Total Paid",fmt(paid))}${card(customer?"Customer Due":"Supplier Payable",fmt(Math.max(0,net)),"warn")}${card("Advance",fmt(Math.max(0,-net)),"gold")}</div><h4>Complete Transaction Ledger</h4><div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Details</th><th class="num">${customer?"Received":"Paid"}</th><th class="num">${customer?"Order Amount":"Purchase Amount"}</th><th class="num">Running Balance</th><th>Action</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  const old=$("partySummary");if(old)old.remove();
+  $("pageContent").insertBefore(panel,$("pageContent").children[1]||null);
+  $("closeSummary").onclick=()=>panel.remove();
+  const re=async()=>{await people(type)};
+  panel.querySelectorAll("[data-del-table]").forEach(btn=>btn.onclick=async()=>{if(!confirm("ഈ രേഖയും അതുമായി ബന്ധപ്പെട്ട രേഖകളും Delete ചെയ്യണോ? ഇത് തിരികെ ലഭിക്കില്ല."))return;btn.disabled=true;try{if(btn.dataset.delTable==="bill")await removeBill(btn.dataset.purchase==="1",btn.dataset.delId);else await remove("hsbm_payments",btn.dataset.delId);await re()}catch(err){btn.disabled=false;alert("Delete ചെയ്യാൻ കഴിഞ്ഞില്ല: "+err.message)}});
+  window.scrollTo({top:0,behavior:"smooth"})})
 }
-async function options(table){const d=await query(table,"id,name");return d.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}
+
+/* ---------- products ---------- */
 async function products(){
  const rows=await query("hsbm_products");
  $("pageContent").innerHTML=pageHead("Products & Rates","Price List-ൽ സാധനങ്ങൾ ചേർക്കുക. Purchase, Order ഫോമുകളിൽ ഇവ Smart Dropdown ആയി ലഭിക്കും.")+
  `<div class="panel"><h3 id="productFormTitle">Add Product / Price List Item</h3><form id="productForm"><input type="hidden" id="productId"><div class="form-grid">
- <div class="field"><label>Product Name *</label><input id="pname" required placeholder="ഉദാ: Zebra Blind"></div>
- <div class="field"><label>Unit</label><input id="unit" list="unitOptions" value="Nos"><datalist id="unitOptions"><option value="Sq.ft"><option value="Meter"><option value="Running Feet"><option value="Nos"><option value="Piece"><option value="Roll"><option value="Set"><option value="Pair"></datalist></div>
- <div class="field"><label>Purchase Rate (₹)</label><input id="buy" type="number" min="0" step=".01" value="0"></div>
- <div class="field"><label>Sales Rate (₹)</label><input id="sell" type="number" min="0" step=".01" value="0"></div></div>
+ <div class="field"><label for="pname">Product Name *</label><input id="pname" required placeholder="ഉദാ: Zebra Blind"></div>
+ <div class="field"><label for="unit">Unit</label><input id="unit" list="unitOptions" value="Nos"><datalist id="unitOptions"><option value="Sq.ft"><option value="Meter"><option value="Running Feet"><option value="Nos"><option value="Piece"><option value="Roll"><option value="Set"><option value="Pair"></datalist></div>
+ <div></div>${money("buy","Purchase Rate (₹)")}${money("sell","Sales Rate (₹)")}</div>
  <div class="actions"><button class="primary" id="productSave">Save Product</button><button class="secondary" type="button" id="productCancel">Clear / Cancel</button></div><div id="productMsg"></div></form></div>
- <div class="panel"><div class="panel-head"><h3>Product Price List</h3><span class="pill">${rows.length} items</span></div><div class="table-wrap"><table><tr><th>Product</th><th>Unit</th><th>Purchase Rate</th><th>Sales Rate</th><th>Actions</th></tr>
- ${rows.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.unit)}</td><td>${fmt(x.purchase_rate)}</td><td>${fmt(x.sales_rate)}</td><td><div class="actions"><button class="secondary" data-pedit="${x.id}">Edit</button><button class="danger" data-pdelete="${x.id}">Delete</button></div></td></tr>`).join("")||`<tr><td colspan="5" class="empty">No products added</td></tr>`}</table></div></div>`;
- const reset=()=>{$("productForm").reset();$("productId").value="";$("unit").value="Nos";$("buy").value="0";$("sell").value="0";$("productFormTitle").textContent="Add Product / Price List Item";$("productSave").textContent="Save Product"};
+ <div class="panel"><div class="panel-head"><h3>Product Price List</h3><span class="pill">${rows.length} items</span></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Unit</th><th class="num">Purchase Rate</th><th class="num">Sales Rate</th><th>Actions</th></tr></thead><tbody>
+ ${rows.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.unit)}</td><td class="num">${fmt(x.purchase_rate)}</td><td class="num">${fmt(x.sales_rate)}</td><td><div class="actions"><button class="secondary" data-pedit="${x.id}">Edit</button>${delBtn("hsbm_products",x.id)}</div></td></tr>`).join("")||`<tr><td colspan="5" class="empty">No products added</td></tr>`}</tbody></table></div></div>`;
+ const reset=()=>{$("productForm").reset();$("productId").value="";$("unit").value="Nos";$("productFormTitle").textContent="Add Product / Price List Item";$("productSave").textContent="Save Product"};
  $("productCancel").onclick=reset;
- $("productForm").onsubmit=async e=>{e.preventDefault();try{const rec={name:$("pname").value.trim(),unit:$("unit").value.trim()||"Nos",purchase_rate:Number($("buy").value||0),sales_rate:Number($("sell").value||0)};const id=$("productId").value;if(id){const {error}=await db.from("hsbm_products").update(rec).eq("id",id).eq("owner_id",user.id);if(error)throw error}else await insert("hsbm_products",rec);await products()}catch(x){msg("productMsg",x.message,false)}};
- $("pageContent").querySelectorAll("[data-pedit]").forEach(b=>b.onclick=()=>{const x=rows.find(z=>z.id===b.dataset.pedit);$("productId").value=x.id;$("pname").value=x.name;$("unit").value=x.unit;$("buy").value=x.purchase_rate;$("sell").value=x.sales_rate;$("productFormTitle").textContent="Edit Product";$("productSave").textContent="Update Product";window.scrollTo({top:0,behavior:"smooth"})});
- $("pageContent").querySelectorAll("[data-pdelete]").forEach(b=>b.onclick=async()=>{const x=rows.find(z=>z.id===b.dataset.pdelete);if(!confirm(`Delete product ${x.name}?`))return;try{const {error}=await db.from("hsbm_products").delete().eq("id",x.id).eq("owner_id",user.id);if(error)throw error;await products()}catch(err){alert(err.message)}});
+ $("productForm").onsubmit=async e=>{e.preventDefault();busy(e.target,true);try{const rec={name:$("pname").value.trim(),unit:$("unit").value.trim()||"Nos",purchase_rate:num($("buy").value),sales_rate:num($("sell").value)};const id=$("productId").value;if(id){const {error}=await db.from("hsbm_products").update(rec).eq("id",id).eq("owner_id",user.id);if(error)throw error}else await insert("hsbm_products",rec);await products()}catch(x){msg("productMsg",x.message,false);busy(e.target,false)}};
+ $("pageContent").querySelectorAll("[data-pedit]").forEach(b=>b.onclick=()=>{const x=rows.find(z=>z.id===b.dataset.pedit);$("productId").value=x.id;$("pname").value=x.name;$("unit").value=x.unit;$("buy").value=num(x.purchase_rate)||"";$("sell").value=num(x.sales_rate)||"";$("productFormTitle").textContent="Edit Product";$("productSave").textContent="Update Product";window.scrollTo({top:0,behavior:"smooth"})});
+ bindDelete(products)
 }
-async function transactions(kind){
- const purchase=kind==="purchase",peopleTable=purchase?"suppliers":"customers",table=purchase?"hsbm_purchases":"hsbm_orders",productsList=await query("hsbm_products"),persons=await query(peopleTable,"id,name"),rows=await query(table),paymentsRows=await query("hsbm_payments"),costRows=purchase?[]:await query("hsbm_order_costs");
- const title=purchase?"Purchase Register":"Orders / Sales";
- const personPaid=(id)=>paymentsRows.filter(x=>x.party_type===(purchase?"supplier":"customer")&&x.party_id===id).reduce((a,x)=>a+Number(x.amount||0),0);
- $("pageContent").innerHTML=pageHead(title,purchase?"Purchase രേഖപ്പെടുത്താം. പണം കൊടുക്കാത്ത Purchase-ഉം അധികം പണം നൽകിയതും രേഖപ്പെടുത്താം.":"Customer Order, ഓരോ സാധനത്തിന്റെയും വിൽപ്പനവിലയും വേർതിരിച്ച ചെലവുകളും രേഖപ്പെടുത്താം.")+`<div class="panel"><h3>${purchase?"New Purchase":"New Customer Order"}</h3><form id="f"><div class="form-grid"><div class="field"><label>${purchase?"Supplier":"Customer"}</label><select id="person" required><option value="">Select</option>${persons.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select></div><div class="field"><label>Date</label><input id="date" type="date" value="${today()}" required></div><div class="field"><label>Smart Product Search</label><input id="productSearch" list="productOptions" placeholder="Type or select a product..."><datalist id="productOptions">${productsList.map(x=>`<option value="${esc(x.name)}"></option>`).join("")}</datalist><div class="hint">Price List-ൽ നിന്ന് തിരഞ്ഞെടുക്കാം; പുതിയ പേര് നേരിട്ട് ടൈപ്പ് ചെയ്യാം.</div></div><div class="field"><label>Item Name / Work Description</label><input id="item" placeholder="ഉദാ: Zebra Blind / Curtain Work"></div><div class="field"><label>Quantity</label><input id="qty" type="number" min=".001" step=".001" value="1" required></div><div class="field"><label>Unit</label><input id="unit" value="Nos"></div><div class="field"><label>${purchase?"Purchase Rate":"Customer Sales Rate"} (₹)</label><input id="rate" type="number" min="0" step=".01" required></div><div class="field"><label>${purchase?"Purchase Bill Amount":"Customer Order / Invoice Amount"} (₹)</label><input id="amount" readonly></div><div class="field"><label>${purchase?"Paid Now (optional)":"Received Now (optional)"}</label><input id="paid" class="money-input" type="text" inputmode="decimal" autocomplete="off" value="0"><div class="hint">ബിൽ തുകയേക്കാൾ കൂടുതലായാലും നൽകാം. അധികം തുക പഴയ ബാലൻസിൽ ക്രമീകരിക്കും.</div></div><div class="field"><label>Payment Mode</label><select id="mode"><option>Cash</option><option>Bank</option><option>UPI</option><option>Cheque</option></select></div><div class="field"><label>Notes</label><input id="notes"></div></div>${purchase?"":`<div class="panel" style="background:#f8fafc"><div class="panel-head"><h3>Order Cost Breakdown – ഓരോ ചെലവും വേർതിരിച്ച്</h3><button type="button" class="secondary" id="addCost">+ Add Cost</button></div><div class="hint">PVC, Bamboo, Accessories, Motor, Labour, Installation, Transport തുടങ്ങിയ ചെലവുകൾ ഓരോന്നായി ചേർക്കാം.</div><div id="costRows"></div><div class="cards" style="margin-top:12px"><div class="card"><div class="card-label">Total Order Cost</div><div class="card-value" id="costTotal">₹0.00</div></div><div class="card"><div class="card-label">Estimated Net Profit</div><div class="card-value" id="profitTotal">₹0.00</div></div></div></div>`}<button class="primary">Save ${purchase?"Purchase":"Order"}</button><div id="m"></div></form></div><div class="panel"><h3>Saved ${title}</h3><div class="table-wrap"><table><tr><th>Date</th><th>${purchase?"Supplier":"Customer"}</th><th>Item</th><th>Total</th><th>Paid / Received</th><th>Bill Balance</th>${purchase?"":"<th>Cost</th><th>Profit</th>"}</tr>${rows.map(x=>{const billPaid=paymentsRows.filter(v=>purchase?v.purchase_id===x.id:v.order_id===x.id).reduce((a,v)=>a+Number(v.amount||0),Number(x.paid_amount||0));const balance=Number(x.total_amount||0)-billPaid;const costs=costRows.filter(c=>c.order_id===x.id).reduce((a,c)=>a+Number(c.amount||0),0);return `<tr><td>${esc(x.entry_date)}</td><td>${esc(persons.find(y=>y.id===x.person_id)?.name||"-")}</td><td>${esc(x.item_name)}</td><td>${fmt(x.total_amount)}</td><td>${fmt(billPaid)}</td><td>${fmt(balance)}</td>${purchase?"":`<td>${fmt(costs)}</td><td><b>${fmt(Number(x.total_amount||0)-costs)}</b></td>`}</tr>`}).join("")||`<tr><td colspan="${purchase?6:8}" class="empty">No records</td></tr>`}</table></div><p class="hint">Customer / Supplier-ന്റെ മുഴുവൻ നിലവിലെ ബാലൻസ് അവരുടെ പേരിലുള്ള List-ൽ കാണാം. Payment വേറെ Payments പേജിലും രേഖപ്പെടുത്താം.</p></div>`;
- const calc=()=>{$("amount").value=(Number($("qty").value||0)*Number($("rate").value||0)).toFixed(2);if(!purchase)updateCostTotals()};
- const updateCostTotals=()=>{if(purchase)return;let total=0;document.querySelectorAll(".order-cost-amount").forEach(i=>total+=Number(i.value||0));$("costTotal").textContent=fmt(total);$("profitTotal").textContent=fmt(Number($("amount").value||0)-total)};
- const addCostRow=(category="",description="",amount="")=>{const wrap=document.createElement("div");wrap.className="form-grid cost-row";wrap.style.cssText="border-bottom:1px solid var(--border);padding:10px 0;align-items:end";wrap.innerHTML=`<div class="field"><label>Cost Category</label><input class="order-cost-category" list="costCategories" placeholder="PVC / Bamboo / Accessories" value="${esc(category)}"><datalist id="costCategories"><option>PVC</option><option>Bamboo</option><option>Accessories</option><option>Motor</option><option>Labour</option><option>Installation</option><option>Transport</option><option>Other</option></datalist></div><div class="field"><label>Description</label><input class="order-cost-description" placeholder="Details" value="${esc(description)}"></div><div class="field"><label>Cost Amount (₹)</label><input class="order-cost-amount" type="number" min="0" step=".01" value="${esc(amount)}"></div><div class="field"><button type="button" class="danger remove-cost">Remove</button></div>`;$("costRows").appendChild(wrap);wrap.querySelector(".order-cost-amount").oninput=updateCostTotals;wrap.querySelector(".remove-cost").onclick=()=>{wrap.remove();updateCostTotals()}};
- $("qty").oninput=calc;$("rate").oninput=calc;
- $("productSearch").oninput=()=>{const selected=productsList.find(x=>x.name.toLowerCase()===$("productSearch").value.trim().toLowerCase());if(selected){$("item").value=selected.name;$("unit").value=selected.unit||"Nos";$("rate").value=purchase?selected.purchase_rate:selected.sales_rate;calc()}else if($("productSearch").value.trim())$("item").value=$("productSearch").value.trim()};
- if(!purchase){$("addCost").onclick=()=>addCostRow();addCostRow("Material","","")}
- calc();
- $("f").onsubmit=async e=>{e.preventDefault();try{const personId=$("person").value,total=Math.round(Number($("amount").value||0)*100)/100,paid=Math.round(Number($("paid").value||0)*100)/100;if(!personId)throw Error("Customer / Supplier തിരഞ്ഞെടുക്കുക.");if(total<=0)throw Error("Amount പൂജ്യത്തേക്കാൾ കൂടുതലായിരിക്കണം.");const record={person_id:personId,entry_date:$("date").value,item_name:$("item").value.trim()||$("productSearch").value.trim()||"General item",quantity:Number($("qty").value),unit:$("unit").value,rate:Number($("rate").value),total_amount:total,paid_amount:0,notes:$("notes").value.trim()||null};const {data,error}=await db.from(table).insert({...record,owner_id:user.id}).select("id").single();if(error)throw error;
- if(!purchase){const costEntries=[...document.querySelectorAll(".cost-row")].map(r=>({category:r.querySelector(".order-cost-category").value.trim()||"Other",description:r.querySelector(".order-cost-description").value.trim()||null,amount:Number(r.querySelector(".order-cost-amount").value||0)})).filter(x=>x.amount>0);if(costEntries.length){const {error:ce}=await db.from("hsbm_order_costs").insert(costEntries.map(x=>({...x,order_id:data.id,owner_id:user.id})));if(ce)throw ce}}
- if(paid>0){await insert("hsbm_payments",{party_type:purchase?"supplier":"customer",party_id:personId,purchase_id:purchase?data.id:null,order_id:purchase?null:data.id,entry_date:$("date").value,amount:paid,mode:$("mode").value,notes:(purchase?"Purchase":"Order")+" payment at entry"})}
- await transactions(kind)
- }catch(x){msg("m",x.message,false)}}
-}
-async function payments(){
- const customers=await query("customers","id,name,opening_balance"),suppliers=await query("suppliers","id,name,opening_balance"),rows=await query("hsbm_payments");
- $("pageContent").innerHTML=pageHead("Payments","Purchase / Order ഇല്ലാതെയും Payment മാത്രം രേഖപ്പെടുത്താം. അധികം നൽകിയ / ലഭിച്ച തുകയും പഴയ Opening Balance-ൽ ക്രമീകരിക്കും.")+`<div class="panel"><h3>Record Payment Only</h3><form id="f"><div class="form-grid"><div class="field"><label>Payment Type</label><select id="kind"><option value="customer">Customer Received</option><option value="supplier">Supplier Paid</option></select></div><div class="field"><label>Party</label><select id="party" required></select></div><div class="field"><label>Date</label><input id="date" type="date" value="${today()}"></div><div class="field"><label>Amount</label><input id="amount" class="money-input" type="text" inputmode="decimal" autocomplete="off" required></div><div class="field"><label>Payment Mode</label><select id="mode"><option>Cash</option><option>Bank</option><option>UPI</option><option>Cheque</option></select></div><div class="field"><label>Reference / Notes</label><input id="note"></div></div><div id="currentBalance" class="hint"></div><button class="primary">Save Payment</button><div id="m"></div></form></div><div class="panel"><h3>Payment History</h3><div class="table-wrap"><table><tr><th>Date</th><th>Type</th><th>Party</th><th>Amount</th><th>Mode</th><th>Notes</th></tr>${rows.map(x=>`<tr><td>${esc(x.entry_date)}</td><td>${esc(x.party_type)}</td><td>${esc((x.party_type==="customer"?customers:suppliers).find(y=>y.id===x.party_id)?.name||"-")}</td><td>${fmt(x.amount)}</td><td>${esc(x.mode)}</td><td>${esc(x.notes||"")}</td></tr>`).join("")||`<tr><td colspan="6" class="empty">No payments</td></tr>`}</table></div></div>`;
- const fill=()=>{const arr=$("kind").value==="customer"?customers:suppliers;$("party").innerHTML=arr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("");showBal()};
- const showBal=()=>{const customer=$("kind").value==="customer",arr=customer?customers:suppliers,selected=arr.find(x=>x.id===$("party").value);$("currentBalance").textContent=selected?`Opening Balance: ${fmt(selected.opening_balance||0)}. Payment സേവ് ചെയ്താൽ ഈ തുകയിൽ നിന്ന് ക്രമീകരിക്കും.`:""};
- $("kind").onchange=fill;$("party").onchange=showBal;fill();
- $("f").onsubmit=async e=>{e.preventDefault();try{await insert("hsbm_payments",{party_type:$("kind").value,party_id:$("party").value,entry_date:$("date").value,amount:Math.round(Number($("amount").value)*100)/100,mode:$("mode").value,notes:$("note").value.trim()||"Payment only"});await payments()}catch(x){msg("m",x.message,false)}}
-}
-async function expenses(){const rows=await query("hsbm_expenses");$("pageContent").innerHTML=pageHead("Expenses","ദിവസേനയുള്ള ചെലവുകൾ രേഖപ്പെടുത്തുക.")+`<div class="panel"><h3>Add Expense</h3><form id="f"><div class="form-grid"><div class="field"><label>Date</label><input id="date" type="date" value="${today()}"></div><div class="field"><label>Category</label><select id="cat"><option>Transport</option><option>Labour</option><option>Installation</option><option>Shop Expense</option><option>Other</option></select></div><div class="field"><label>Description</label><input id="desc" required></div><div class="field"><label>Amount</label><input id="amount" class="money-input" type="text" inputmode="decimal" autocomplete="off" required></div><div class="field"><label>Paid From</label><select id="mode"><option>Cash</option><option>Bank</option><option>UPI</option></select></div></div><button class="primary">Save Expense</button><div id="m"></div></form></div><div class="panel"><h3>Expense List</h3><div class="table-wrap"><table><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th>Mode</th></tr>${rows.map(x=>`<tr><td>${esc(x.entry_date)}</td><td>${esc(x.category)}</td><td>${esc(x.description)}</td><td>${fmt(x.amount)}</td><td>${esc(x.mode)}</td></tr>`).join("")}</table></div></div>`;$("f").onsubmit=async e=>{e.preventDefault();try{await insert("hsbm_expenses",{entry_date:$("date").value,category:$("cat").value,description:$("desc").value,amount:Number($("amount").value),mode:$("mode").value});await expenses()}catch(x){msg("m",x.message,false)}}}
-async function cash(){const rows=await query("hsbm_cash_entries");$("pageContent").innerHTML=pageHead("Cash & Bank","Cash, Bank, UPI വരവ് / ചെലവ് രേഖപ്പെടുത്തുക.")+`<div class="panel"><h3>Cash / Bank Entry</h3><form id="f"><div class="form-grid"><div class="field"><label>Date</label><input id="date" type="date" value="${today()}"></div><div class="field"><label>Account</label><select id="account"><option>Cash</option><option>Bank</option><option>UPI</option></select></div><div class="field"><label>Type</label><select id="type"><option>Deposit</option><option>Withdrawal</option></select></div><div class="field"><label>Amount</label><input id="amount" class="money-input" type="text" inputmode="decimal" autocomplete="off" required></div><div class="field"><label>Description</label><input id="desc"></div></div><button class="primary">Save Entry</button><div id="m"></div></form></div><div class="panel"><h3>Cash & Bank History</h3><div class="table-wrap"><table><tr><th>Date</th><th>Account</th><th>Type</th><th>Amount</th><th>Description</th></tr>${rows.map(x=>`<tr><td>${esc(x.entry_date)}</td><td>${esc(x.account)}</td><td>${esc(x.entry_type)}</td><td>${fmt(x.amount)}</td><td>${esc(x.description||"")}</td></tr>`).join("")}</table></div></div>`;$("f").onsubmit=async e=>{e.preventDefault();try{await insert("hsbm_cash_entries",{entry_date:$("date").value,account:$("account").value,entry_type:$("type").value,amount:Number($("amount").value),description:$("desc").value});await cash()}catch(x){msg("m",x.message,false)}}}
-async function reports(){const [p,o,e,pay,costs]=await Promise.all([query("hsbm_purchases"),query("hsbm_orders"),query("hsbm_expenses"),query("hsbm_payments"),query("hsbm_order_costs")]);const purchase=p.reduce((a,x)=>a+Number(x.total_amount||0),0),sales=o.reduce((a,x)=>a+Number(x.total_amount||0),0),orderCosts=costs.reduce((a,x)=>a+Number(x.amount||0),0),expensesTotal=e.reduce((a,x)=>a+Number(x.amount||0),0),customerReceived=pay.filter(x=>x.party_type==="customer").reduce((a,x)=>a+Number(x.amount||0),0),supplierPaid=pay.filter(x=>x.party_type==="supplier").reduce((a,x)=>a+Number(x.amount||0),0);const gross=sales-orderCosts,net=gross-expensesTotal;$("pageContent").innerHTML=pageHead("Business Reports","Order sales, ഓരോ Order-ന്റെയും ചെലവുകൾ, ലാഭം എന്നിവയുടെ സംഗ്രഹം.")+`<div class="cards">${card("Total Sales",fmt(sales))}${card("Total Purchases",fmt(purchase))}${card("Order Direct Costs",fmt(orderCosts))}${card("Gross Profit",fmt(gross))}${card("Other Expenses",fmt(expensesTotal))}${card("Estimated Net Profit",fmt(net))}${card("Customer Payments",fmt(customerReceived))}${card("Supplier Payments",fmt(supplierPaid))}</div><div class="panel"><p class="muted">Order-wise ലാഭം = Customer Invoice Amount − PVC / Bamboo / Accessories / Labour / Installation / Transport തുടങ്ങിയ Order Cost. Net Profit-ൽ General Expenses കൂടി കുറയ്ക്കുന്നു. Purchase Register-ലെ supplier purchases-നെ Order Cost ആയി സ്വയം കണക്കാക്കുന്നില്ല; ആവശ്യമായ Order-ലേക്ക് ചെലവുകൾ വേർതിരിച്ച് ചേർക്കുക.</p></div>`}
 
-</script></body></html>
+/* ---------- orders / purchases ---------- */
+async function transactions(kind){
+ const purchase=kind==="purchase",ptype=purchase?"supplier":"customer";
+ const [productsList,persons,rows,payRows,costRows]=await Promise.all([query("hsbm_products"),query(purchase?"suppliers":"customers","id,name,phone,address"),query(purchase?"hsbm_purchases":"hsbm_orders"),query("hsbm_payments"),purchase?[]:query("hsbm_order_costs")]);
+ const table=purchase?"hsbm_purchases":"hsbm_orders",title=purchase?"Purchase Register":"Orders / Sales";
+ rows.sort((a,b)=>String(b.entry_date).localeCompare(String(a.entry_date)));
+ $("pageContent").innerHTML=pageHead(title,purchase?"Purchase രേഖപ്പെടുത്താം. പണം കൊടുക്കാത്ത Purchase-ഉം അധികം പണം നൽകിയതും രേഖപ്പെടുത്താം.":"Customer Order, ഓരോ സാധനത്തിന്റെയും വിൽപ്പനവിലയും വേർതിരിച്ച ചെലവുകളും രേഖപ്പെടുത്താം.")+
+ `<div class="panel"><h3>${purchase?"New Purchase":"New Customer Order"}</h3><form id="f"><div class="form-grid">
+ <input type="hidden" id="editId"><div class="field"><label for="person">${purchase?"Supplier":"Customer"} *</label><select id="person" required><option value="">Select</option>${persons.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select></div>
+ <div class="field"><label for="date">Date</label><input id="date" type="date" value="${today()}" required></div>
+ <div class="field"><label for="productSearch">Smart Product Search</label><input id="productSearch" list="productOptions" placeholder="Type or select a product..."><datalist id="productOptions">${productsList.map(x=>`<option value="${esc(x.name)}"></option>`).join("")}</datalist><div class="hint">Price List-ൽ നിന്ന് തിരഞ്ഞെടുക്കാം; പുതിയ പേര് നേരിട്ട് ടൈപ്പ് ചെയ്യാം.</div></div>
+ <div class="field"><label for="item">Item Name / Work Description</label><input id="item" placeholder="ഉദാ: Zebra Blind / Curtain Work"></div>
+ <div class="field"><label for="qty">Quantity</label><input id="qty" type="number" min=".001" step=".001" value="1" required></div>
+ <div class="field"><label for="unit">Unit</label><input id="unit" value="Nos"></div>
+ ${money("rate",(purchase?"Purchase Rate":"Customer Sales Rate")+" (₹)")}
+ <div class="field"><label for="amount">${purchase?"Purchase Bill Amount":"Customer Order / Invoice Amount"} (₹)</label><input id="amount" class="money-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Rate നൽകിയാൽ auto; അല്ലെങ്കിൽ total നൽകുക"></div>
+ ${money("paid",purchase?"Paid Now (optional)":"Received Now (optional)",`<div class="hint">ബിൽ തുകയേക്കാൾ കൂടുതലായാലും നൽകാം. അധികം തുക Advance ആയി ക്രമീകരിക്കും.</div>`)}
+ <div class="field"><label for="mode">Payment Mode</label><select id="mode"><option>Cash</option><option>Bank</option><option>UPI</option><option>Cheque</option></select></div>
+ <div class="field"><label for="notes">Notes</label><input id="notes"></div></div>
+ ${purchase?"":`<div class="panel sub"><div class="panel-head"><h3>Order Cost Breakdown – ഓരോ ചെലവും വേർതിരിച്ച്</h3><button type="button" class="secondary" id="addCost">+ Add Cost</button></div><div class="hint">PVC, Bamboo, Accessories, Motor, Labour, Installation, Transport തുടങ്ങിയ ചെലവുകൾ ഓരോന്നായി ചേർക്കാം.</div><div id="costRows"></div><div class="cards" style="margin:12px 0 0;grid-template-columns:repeat(2,1fr)">${card("Total Order Cost",`<span id="costTotal">₹0.00</span>`)}${card("Estimated Net Profit",`<span id="profitTotal">₹0.00</span>`,"gold")}</div></div>`}
+ <div class="actions"><button class="primary" id="saveBtn">Save ${purchase?"Purchase":"Order"}</button><button type="button" class="secondary" id="cancelEdit">Cancel / Clear</button></div><div id="m"></div></form></div>
+ <div class="panel"><div class="panel-head"><h3>Saved ${title}</h3><div class="actions"><button type="button" class="secondary" id="regPrint">Print (date select)</button><button type="button" class="secondary" id="regShare">WhatsApp PDF (date select)</button><span class="pill">${rows.length} records</span></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>${purchase?"Supplier":"Customer"}</th><th>Item</th><th class="num">Total</th><th class="num">${purchase?"Paid":"Received"}</th><th class="num">Bill Balance</th>${purchase?"":`<th class="num">Cost</th><th class="num">Profit</th>`}<th>Action</th></tr></thead><tbody>
+ ${rows.map(x=>{const paid=payRows.filter(v=>purchase?v.purchase_id===x.id:v.order_id===x.id).reduce((a,v)=>a+num(v.amount),num(x.paid_amount));const cost=sum(costRows.filter(c=>c.order_id===x.id),"amount");return `<tr><td>${esc(x.entry_date)}</td><td>${esc(persons.find(y=>y.id===x.person_id)?.name||"-")}</td><td>${esc(x.item_name)}</td><td class="num">${fmt(x.total_amount)}</td><td class="num">${fmt(paid)}</td><td class="num">${fmt(num(x.total_amount)-paid)}</td>${purchase?"":`<td class="num">${fmt(cost)}</td><td class="num"><b>${fmt(num(x.total_amount)-cost)}</b></td>`}<td><div class="actions"><button type="button" class="secondary" data-bedit="${x.id}">Edit</button><button type="button" class="secondary" data-bprint="${x.id}">Print</button><button type="button" class="secondary" data-bshare="${x.id}">WhatsApp PDF</button>${delBtn("bill",x.id,`data-purchase="${purchase?1:0}"`)}</div></td></tr>`}).join("")||`<tr><td colspan="${purchase?7:9}" class="empty">No records</td></tr>`}</tbody></table></div>
+ <p class="hint">Customer / Supplier-ന്റെ മുഴുവൻ നിലവിലെ ബാലൻസ് അവരുടെ പേരിലുള്ള List-ൽ കാണാം. Payment വേറെ Payments പേജിലും രേഖപ്പെടുത്താം.</p></div>`;
+ const updateCost=()=>{if(purchase)return;let t=0;document.querySelectorAll(".order-cost-amount").forEach(i=>t+=num(i.value));$("costTotal").textContent=fmt(t);$("profitTotal").textContent=fmt(num($("amount").value)-t)};
+ const calc=()=>{const v=num($("qty").value)*num($("rate").value);if(num($("rate").value)>0)$("amount").value=v?r2(v).toFixed(2):"";updateCost()};$("amount").addEventListener("input",updateCost);
+ const addCost=(c)=>{const w=document.createElement("div");w.className="form-grid cost-row";w.style.cssText="border-bottom:1px solid var(--border);padding:10px 0;align-items:end";
+  w.innerHTML=`<div class="field"><label>Cost Category</label><input class="order-cost-category" list="costCategories" placeholder="PVC / Bamboo / Accessories"><datalist id="costCategories"><option>PVC</option><option>Bamboo</option><option>Accessories</option><option>Motor</option><option>Labour</option><option>Installation</option><option>Transport</option><option>Other</option></datalist></div><div class="field"><label>Description</label><input class="order-cost-description" placeholder="Details"></div><div class="field"><label>Cost Amount (₹)</label><input class="order-cost-amount money-input" type="text" inputmode="decimal" placeholder="Enter amount"></div><div class="field" style="grid-column:1/-1;margin:0"><button type="button" class="danger remove-cost">Remove</button></div>`;
+  $("costRows").appendChild(w);if(c){w.querySelector(".order-cost-category").value=c.category||"";w.querySelector(".order-cost-description").value=c.description||"";w.querySelector(".order-cost-amount").value=num(c.amount)||""}w.querySelector(".order-cost-amount").addEventListener("input",updateCost);w.querySelector(".remove-cost").onclick=()=>{w.remove();updateCost()}};
+ $("qty").oninput=calc;$("rate").oninput=calc;
+ $("productSearch").oninput=()=>{const v=$("productSearch").value.trim(),s=productsList.find(x=>x.name.toLowerCase()===v.toLowerCase());if(s){$("item").value=s.name;$("unit").value=s.unit||"Nos";const r=num(purchase?s.purchase_rate:s.sales_rate);$("rate").value=r?r:"";calc()}else if(v)$("item").value=v};
+ if(!purchase){$("addCost").onclick=()=>addCost();addCost()}
+ $("f").onsubmit=async e=>{e.preventDefault();busy(e.target,true);let newId=null;try{
+  const personId=$("person").value,total=r2(num($("amount").value)),paid=r2(num($("paid").value));
+  if(!personId)throw Error((purchase?"Supplier":"Customer")+" തിരഞ്ഞെടുക്കുക.");
+  if(total<=0)throw Error("Purchase / Order തുക നൽകുക (Rate നൽകിയാൽ തുക സ്വയം വരും). Payment നൽകേണ്ടതില്ല.");
+  const rec={person_id:personId,entry_date:$("date").value,item_name:$("item").value.trim()||$("productSearch").value.trim()||"General item",quantity:num($("qty").value),unit:$("unit").value,rate:num($("rate").value)||(num($("qty").value)?r2(total/num($("qty").value)):0),total_amount:total,paid_amount:0,notes:$("notes").value.trim()||null,owner_id:user.id};
+  const editId=$("editId").value;
+  if(editId){const u={...rec};delete u.paid_amount;delete u.owner_id;const {error}=await db.from(table).update(u).eq("id",editId).eq("owner_id",user.id);if(error)throw error;newId=editId;if(!purchase){const {error:de}=await db.from("hsbm_order_costs").delete().eq("order_id",editId).eq("owner_id",user.id);if(de)throw de}}
+  else{const {data,error}=await db.from(table).insert(rec).select("id").single();if(error)throw error;newId=data.id}
+  if(!purchase){const costs=[...document.querySelectorAll(".cost-row")].map(r=>({category:r.querySelector(".order-cost-category").value.trim()||"Other",description:r.querySelector(".order-cost-description").value.trim()||null,amount:num(r.querySelector(".order-cost-amount").value)})).filter(x=>x.amount>0);
+   if(costs.length){const {error:ce}=await db.from("hsbm_order_costs").insert(costs.map(x=>({...x,order_id:newId,owner_id:user.id})));if(ce)throw ce}}
+  if(paid>0)await insert("hsbm_payments",{party_type:ptype,party_id:personId,purchase_id:purchase?newId:null,order_id:purchase?null:newId,entry_date:$("date").value,amount:paid,mode:$("mode").value,notes:(purchase?"Purchase":"Order")+" payment at entry"});
+  await transactions(kind)
+ }catch(x){if(newId&&!$("editId").value){try{await removeBill(purchase,newId)}catch(_){}}msg("m",x.message,false);busy(e.target,false)}};
+ const regGo=async share=>{const opt=await askRange(!purchase,persons,true);if(!opt)return;const doc=registerDoc(rows,persons,purchase,payRows,opt);if(share)shareDoc($("regShare"),doc,`${purchase?"Purchases":"Orders"}-${today()}`,doc.phone);else printHtml(doc.html)};
+ $("regPrint").onclick=()=>regGo(false);$("regShare").onclick=()=>regGo(true);
+ $("cancelEdit").onclick=()=>transactions(kind);
+ $("pageContent").querySelectorAll("[data-bedit]").forEach(b=>b.onclick=()=>{const x=rows.find(z=>z.id===b.dataset.bedit);if(!x)return;$("editId").value=x.id;$("person").value=x.person_id;$("date").value=x.entry_date;$("item").value=x.item_name||"";$("qty").value=x.quantity;$("unit").value=x.unit||"Nos";$("rate").value=num(x.rate)||"";$("amount").value=x.total_amount;$("notes").value=x.notes||"";$("saveBtn").textContent="Update "+(purchase?"Purchase":"Order");if(!purchase){$("costRows").innerHTML="";const cs=costRows.filter(c=>c.order_id===x.id);if(cs.length)cs.forEach(c=>addCost(c));else addCost()}updateCost();window.scrollTo({top:0,behavior:"smooth"})});
+ $("pageContent").querySelectorAll("[data-bprint],[data-bshare]").forEach(b=>b.onclick=()=>{const id=b.dataset.bprint||b.dataset.bshare,x=rows.find(z=>z.id===id);if(!x)return;const party=persons.find(y=>y.id===x.person_id)||{name:"-"};const paid=payRows.filter(v=>purchase?v.purchase_id===x.id:v.order_id===x.id).reduce((a,v)=>a+num(v.amount),num(x.paid_amount));const doc=billDoc(x,party,purchase,paid);if(b.dataset.bprint)printHtml(doc.html);else shareDoc(b,doc,`${party.name}-${x.entry_date}`,party.phone)});
+ bindDelete(()=>transactions(kind))
+}
+
+/* ---------- payments ---------- */
+async function payments(){
+ const [customers,suppliers,rows,orders,purs]=await Promise.all([query("customers","id,name,opening_balance"),query("suppliers","id,name,opening_balance"),query("hsbm_payments"),query("hsbm_orders","id,person_id,total_amount,paid_amount"),query("hsbm_purchases","id,person_id,total_amount,paid_amount")]);
+ rows.sort((a,b)=>String(b.entry_date).localeCompare(String(a.entry_date)));
+ $("pageContent").innerHTML=pageHead("Payments","Purchase / Order ഇല്ലാതെയും Payment മാത്രം രേഖപ്പെടുത്താം. അധികം നൽകിയ / ലഭിച്ച തുക Advance ആയി ക്രമീകരിക്കും.")+
+ `<div class="panel"><h3>Record Payment Only</h3><form id="f"><div class="form-grid">
+ <div class="field"><label for="kind">Payment Type</label><select id="kind"><option value="customer">Customer Received</option><option value="supplier">Supplier Paid</option></select></div>
+ <div class="field"><label for="party">Party *</label><select id="party" required></select></div>
+ <div class="field"><label for="date">Date</label><input id="date" type="date" value="${today()}"></div>
+ ${money("amount","Amount (₹) *")}
+ <div class="field"><label for="mode">Payment Mode</label><select id="mode"><option>Cash</option><option>Bank</option><option>UPI</option><option>Cheque</option></select></div>
+ <div class="field"><label for="note">Reference / Notes</label><input id="note"></div></div>
+ <div id="currentBalance" class="hint"></div><div class="actions" style="margin-top:8px"><button class="primary">Save Payment</button></div><div id="m"></div></form></div>
+ <div class="panel"><div class="panel-head"><h3>Payment History</h3><span class="pill">${rows.length} records</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Party</th><th class="num">Amount</th><th>Mode</th><th>Notes</th><th>Action</th></tr></thead><tbody>
+ ${rows.map(x=>`<tr><td>${esc(x.entry_date)}</td><td>${x.party_type==="customer"?"Received":"Paid"}</td><td>${esc((x.party_type==="customer"?customers:suppliers).find(y=>y.id===x.party_id)?.name||"-")}</td><td class="num">${fmt(x.amount)}</td><td>${esc(x.mode)}</td><td>${esc(x.notes||"")}</td><td>${delBtn("hsbm_payments",x.id)}</td></tr>`).join("")||`<tr><td colspan="7" class="empty">No payments</td></tr>`}</tbody></table></div></div>`;
+ const showBal=()=>{const c=$("kind").value==="customer",p=(c?customers:suppliers).find(x=>x.id===$("party").value);if(!p){$("currentBalance").textContent="";return}const n=balanceOf(p,c?orders:purs,rows,c?"customer":"supplier").net;$("currentBalance").textContent=n>=0?`നിലവിലെ ബാലൻസ്: ${fmt(n)}`:`Advance: ${fmt(-n)}`};
+ const fill=()=>{const arr=$("kind").value==="customer"?customers:suppliers;$("party").innerHTML=`<option value="">Select</option>`+arr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("");showBal()};
+ $("kind").onchange=fill;$("party").onchange=showBal;fill();
+ $("f").onsubmit=async e=>{e.preventDefault();busy(e.target,true);try{const amt=r2(num($("amount").value));if(!$("party").value)throw Error("Party തിരഞ്ഞെടുക്കുക.");if(amt<=0)throw Error("Amount നൽകുക.");
+  await insert("hsbm_payments",{party_type:$("kind").value,party_id:$("party").value,entry_date:$("date").value,amount:amt,mode:$("mode").value,notes:$("note").value.trim()||"Payment only"});await payments()}catch(x){msg("m",x.message,false);busy(e.target,false)}};
+ bindDelete(payments)
+}
+
+/* ---------- expenses ---------- */
+async function expenses(){
+ const rows=await query("hsbm_expenses");rows.sort((a,b)=>String(b.entry_date).localeCompare(String(a.entry_date)));
+ $("pageContent").innerHTML=pageHead("Expenses","ദിവസേനയുള്ള ചെലവുകൾ രേഖപ്പെടുത്തുക.")+
+ `<div class="panel"><h3>Add Expense</h3><form id="f"><div class="form-grid">
+ <div class="field"><label for="date">Date</label><input id="date" type="date" value="${today()}"></div>
+ <div class="field"><label for="cat">Category</label><select id="cat"><option>Transport</option><option>Labour</option><option>Installation</option><option>Shop Expense</option><option>Other</option></select></div>
+ <div class="field"><label for="desc">Description *</label><input id="desc" required></div>
+ ${money("amount","Amount (₹) *")}
+ <div class="field"><label for="mode">Paid From</label><select id="mode"><option>Cash</option><option>Bank</option><option>UPI</option></select></div></div>
+ <div class="actions"><button class="primary">Save Expense</button></div><div id="m"></div></form></div>
+ <div class="panel"><div class="panel-head"><h3>Expense List</h3><span class="pill">Total ${fmt(sum(rows,"amount"))}</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th class="num">Amount</th><th>Mode</th><th>Action</th></tr></thead><tbody>
+ ${rows.map(x=>`<tr><td>${esc(x.entry_date)}</td><td>${esc(x.category)}</td><td>${esc(x.description)}</td><td class="num">${fmt(x.amount)}</td><td>${esc(x.mode)}</td><td>${delBtn("hsbm_expenses",x.id)}</td></tr>`).join("")||`<tr><td colspan="6" class="empty">No expenses</td></tr>`}</tbody></table></div></div>`;
+ $("f").onsubmit=async e=>{e.preventDefault();busy(e.target,true);try{const amt=r2(num($("amount").value));if(amt<=0)throw Error("Amount നൽകുക.");await insert("hsbm_expenses",{entry_date:$("date").value,category:$("cat").value,description:$("desc").value.trim(),amount:amt,mode:$("mode").value});await expenses()}catch(x){msg("m",x.message,false);busy(e.target,false)}};
+ bindDelete(expenses)
+}
+
+/* ---------- cash & bank ---------- */
+async function cash(){
+ const [rows,pays,exps]=await Promise.all([query("hsbm_cash_entries"),query("hsbm_payments","party_type,amount,mode"),query("hsbm_expenses","amount,mode")]);
+ rows.sort((a,b)=>String(b.entry_date).localeCompare(String(a.entry_date)));
+ const acct=m=>m==="Cheque"?"Bank":m;
+ const bal=a=>r2(rows.filter(x=>x.account===a).reduce((s,x)=>s+(x.entry_type==="Deposit"?1:-1)*num(x.amount),0)
+  +pays.filter(x=>acct(x.mode)===a).reduce((s,x)=>s+(x.party_type==="customer"?1:-1)*num(x.amount),0)-exps.filter(x=>acct(x.mode)===a).reduce((s,x)=>s+num(x.amount),0));
+ $("pageContent").innerHTML=pageHead("Cash & Bank","Cash, Bank, UPI വരവ് / ചെലവ് രേഖപ്പെടുത്തുക.")+
+ `<div class="cards" style="grid-template-columns:repeat(3,1fr)">${card("Cash Balance",fmt(bal("Cash")))}${card("Bank Balance",fmt(bal("Bank")),"gold")}${card("UPI Balance",fmt(bal("UPI")))}</div>
+ <div class="hint" style="margin:-6px 0 14px">Balance = Deposit − Withdrawal + Customer Payments − Supplier Payments − Expenses (Cheque, Bank-ൽ കണക്കാക്കും).</div>
+ <div class="panel"><h3>Cash / Bank Entry</h3><form id="f"><div class="form-grid">
+ <div class="field"><label for="date">Date</label><input id="date" type="date" value="${today()}"></div>
+ <div class="field"><label for="account">Account</label><select id="account"><option>Cash</option><option>Bank</option><option>UPI</option></select></div>
+ <div class="field"><label for="type">Type</label><select id="type"><option>Deposit</option><option>Withdrawal</option></select></div>
+ ${money("amount","Amount (₹) *")}<div class="field"><label for="desc">Description</label><input id="desc"></div></div>
+ <div class="actions"><button class="primary">Save Entry</button></div><div id="m"></div></form></div>
+ <div class="panel"><h3>Cash & Bank History</h3><div class="table-wrap"><table><thead><tr><th>Date</th><th>Account</th><th>Type</th><th class="num">Amount</th><th>Description</th><th>Action</th></tr></thead><tbody>
+ ${rows.map(x=>`<tr><td>${esc(x.entry_date)}</td><td>${esc(x.account)}</td><td>${esc(x.entry_type)}</td><td class="num">${fmt(x.amount)}</td><td>${esc(x.description||"")}</td><td>${delBtn("hsbm_cash_entries",x.id)}</td></tr>`).join("")||`<tr><td colspan="6" class="empty">No entries</td></tr>`}</tbody></table></div></div>`;
+ $("f").onsubmit=async e=>{e.preventDefault();busy(e.target,true);try{const amt=r2(num($("amount").value));if(amt<=0)throw Error("Amount നൽകുക.");await insert("hsbm_cash_entries",{entry_date:$("date").value,account:$("account").value,entry_type:$("type").value,amount:amt,description:$("desc").value.trim()});await cash()}catch(x){msg("m",x.message,false);busy(e.target,false)}};
+ bindDelete(cash)
+}
+
+/* ---------- reports ---------- */
+async function reports(){
+ const [p,o,e,pay,costs]=await Promise.all([query("hsbm_purchases","total_amount"),query("hsbm_orders","total_amount"),query("hsbm_expenses","amount"),query("hsbm_payments","party_type,amount"),query("hsbm_order_costs","amount")]);
+ const sales=sum(o,"total_amount"),oc=sum(costs,"amount"),ex=sum(e,"amount"),gross=sales-oc,net=gross-ex;
+ $("pageContent").innerHTML=pageHead("Business Reports","Order sales, ഓരോ Order-ന്റെയും ചെലവുകൾ, ലാഭം എന്നിവയുടെ സംഗ്രഹം.")+
+ `<div class="cards">${card("Total Sales",fmt(sales))}${card("Total Purchases",fmt(sum(p,"total_amount")),"gold")}${card("Order Direct Costs",fmt(oc),"warn")}${card("Gross Profit",fmt(gross))}${card("Other Expenses",fmt(ex),"warn")}${card("Estimated Net Profit",fmt(net),net<0?"warn":"")}${card("Customer Payments",fmt(sum(pay.filter(x=>x.party_type==="customer"),"amount")))}${card("Supplier Payments",fmt(sum(pay.filter(x=>x.party_type==="supplier"),"amount")),"gold")}</div>
+ <div class="panel"><p class="muted">Order-wise ലാഭം = Customer Invoice Amount − PVC / Bamboo / Accessories / Labour / Installation / Transport തുടങ്ങിയ Order Cost. Net Profit-ൽ General Expenses കൂടി കുറയ്ക്കുന്നു. Purchase Register-ലെ supplier purchases Order Cost ആയി സ്വയം കണക്കാക്കുന്നില്ല; ആവശ്യമായ Order-ലേക്ക് ചെലവുകൾ വേർതിരിച്ച് ചേർക്കുക.</p></div>`
+}
+</script>
+</body>
+</html>

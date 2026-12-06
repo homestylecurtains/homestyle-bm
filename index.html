@@ -70,6 +70,9 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const dmy=v=>/^\d{4}-\d{2}-\d{2}/.test(v||"")?v.slice(8,10)+"-"+v.slice(5,7)+"-"+v.slice(0,4):(v||"");
 const iso=v=>{v=String(v||"").trim();if(!v)return"";const m=v.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/);if(!m)throw Error("തീയതി DD-MM-YYYY ഫോർമാറ്റിൽ നൽകുക.");const d=+m[1],mo=+m[2],y=+m[3],t=new Date(y,mo-1,d);if(t.getFullYear()!==y||t.getMonth()!==mo-1||t.getDate()!==d)throw Error("തീയതി ശരിയല്ല.");return `${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`};
+const newest=r=>r.sort((a,b)=>String(b.created_at||"").localeCompare(String(a.created_at||""))||String(b.entry_date||"").localeCompare(String(a.entry_date||"")));
+const MODES=["Cash","Bank","UPI","Cheque"];
+const modeCards=(label,list,total,modes=MODES)=>`<div class="cards" style="grid-template-columns:repeat(${modes.length+1},minmax(0,1fr))">${card(label,fmt(total??list.reduce((a,x)=>a+Number(x.amount||0),0)),"gold")}${modes.map(m=>card(m,fmt(list.filter(x=>(x.mode||"Cash")===m).reduce((a,x)=>a+Number(x.amount||0),0)))).join("")}</div>`;
 const num=v=>{const n=parseFloat(String(v??"").replace(/,/g,""));return isFinite(n)?n:0};
 const r2=n=>Math.round(n*100)/100;
 const sum=(a,k)=>a.reduce((s,x)=>s+num(x[k]),0);
@@ -236,8 +239,8 @@ async function people(type){
   pp.forEach(v=>items.push({date:v.entry_date||"",o:2,type:v[key]?"Payment (bill)":"Payment only",detail:`${v.mode||""} ${v.notes||""}`.trim(),pay:num(v.amount),id:v.id,kind:"payment"}));
   items.sort((a,b)=>String(a.date).localeCompare(String(b.date))||a.o-b.o);
   let run=num(x.opening_balance);
-  const body=`<tr class="sub"><td>${esc(dmy(x.opening_balance_date||""))}</td><td>Opening Balance</td><td>Brought forward</td><td class="num">-</td><td class="num">${fmt(run)}</td><td class="num"><b>${fmt(Math.max(0,run))}</b></td><td>-</td></tr>`+
-  items.map(z=>{run=r2(run+(z.bill||0)-(z.pay||0));return `<tr><td>${esc(dmy(z.date))}</td><td>${esc(z.type)}</td><td>${esc(z.detail)}</td><td class="num">${z.pay?fmt(z.pay):"-"}</td><td class="num">${z.bill?fmt(z.bill):"-"}</td><td class="num"><b>${fmt(Math.max(0,run))}</b>${run<0?`<div class="hint green">Advance ${fmt(-run)}</div>`:""}</td><td>${z.id?(z.kind==="bill"?delBtn("bill",z.id,`data-purchase="${customer?0:1}"`):delBtn("hsbm_payments",z.id)):"-"}</td></tr>`}).join("");
+  const openRow=`<tr class="sub"><td>${esc(dmy(x.opening_balance_date||""))}</td><td>Opening Balance</td><td>Brought forward</td><td class="num">-</td><td class="num">${fmt(run)}</td><td class="num"><b>${fmt(Math.max(0,run))}</b></td><td>-</td></tr>`;
+  const body=items.map(z=>{run=r2(run+(z.bill||0)-(z.pay||0));return `<tr><td>${esc(dmy(z.date))}</td><td>${esc(z.type)}</td><td>${esc(z.detail)}</td><td class="num">${z.pay?fmt(z.pay):"-"}</td><td class="num">${z.bill?fmt(z.bill):"-"}</td><td class="num"><b>${fmt(Math.max(0,run))}</b>${run<0?`<div class="hint green">Advance ${fmt(-run)}</div>`:""}</td><td>${z.id?(z.kind==="bill"?delBtn("bill",z.id,`data-purchase="${customer?0:1}"`):delBtn("hsbm_payments",z.id)):"-"}</td></tr>`}).reverse().join("")+openRow;
   const panel=document.createElement("div");panel.className="panel";panel.id="partySummary";
   panel.innerHTML=`<div class="panel-head"><h3>${title} Summary – ${esc(x.name)}</h3><button class="secondary" id="closeSummary">Close Summary</button></div><div class="cards">${card("Opening Balance",fmt(x.opening_balance))}${card(customer?"Total Orders":"Total Purchases",fmt(billed))}${card(customer?"Total Received":"Total Paid",fmt(paid))}${card(customer?"Customer Due":"Supplier Payable",fmt(Math.max(0,net)),"warn")}${card("Advance",fmt(Math.max(0,-net)),"gold")}</div><h4>Complete Transaction Ledger</h4><div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Details</th><th class="num">${customer?"Received":"Paid"}</th><th class="num">${customer?"Order Amount":"Purchase Amount"}</th><th class="num">Running Balance</th><th>Action</th></tr></thead><tbody>${body}</tbody></table></div>`;
   const old=$("partySummary");if(old)old.remove();
@@ -297,7 +300,7 @@ async function transactions(kind){
  const purchase=kind==="purchase",ptype=purchase?"supplier":"customer";
  const [productsList,persons,rows,payRows,costRows]=await Promise.all([query("hsbm_products"),query(purchase?"suppliers":"customers","id,name,phone,address"),query(purchase?"hsbm_purchases":"hsbm_orders"),query("hsbm_payments"),purchase?[]:query("hsbm_order_costs")]);
  const table=purchase?"hsbm_purchases":"hsbm_orders",title=purchase?"Purchase Register":"Orders / Sales";
- rows.sort((a,b)=>String(b.entry_date).localeCompare(String(a.entry_date)));
+ newest(rows);
  $("pageContent").innerHTML=pageHead(title,purchase?"Purchase രേഖപ്പെടുത്താം. പണം കൊടുക്കാത്ത Purchase-ഉം അധികം പണം നൽകിയതും രേഖപ്പെടുത്താം.":"Customer Order, ഓരോ സാധനത്തിന്റെയും വിൽപ്പനവിലയും വേർതിരിച്ച ചെലവുകളും രേഖപ്പെടുത്താം.")+
  `<div class="panel"><h3>${purchase?"New Purchase":"New Customer Order"}</h3><form id="f"><div class="form-grid">
  <input type="hidden" id="editId"><div class="field"><label for="person">${purchase?"Supplier":"Customer"} *</label><select id="person" required><option value="">Select</option>${persons.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select></div>
@@ -314,7 +317,7 @@ async function transactions(kind){
  <div class="field"><label for="notes">Notes</label><input id="notes"></div></div>
  ${purchase?"":`<div class="panel sub"><div class="panel-head"><h3>Order Cost Breakdown – ഓരോ ചെലവും വേർതിരിച്ച്</h3><button type="button" class="secondary" id="addCost">+ Add Cost</button></div><div class="hint">PVC, Bamboo, Accessories, Motor, Labour, Installation, Transport തുടങ്ങിയ ചെലവുകൾ ഓരോന്നായി ചേർക്കാം.</div><div id="costRows"></div><div class="cards" style="margin:12px 0 0;grid-template-columns:repeat(2,1fr)">${card("Total Order Cost",`<span id="costTotal">₹0.00</span>`)}${card("Estimated Net Profit",`<span id="profitTotal">₹0.00</span>`,"gold")}</div></div>`}
  <div class="actions"><button class="primary" id="saveBtn">Save ${purchase?"Purchase":"Order"}</button><button type="button" class="secondary" id="cancelEdit">Cancel / Clear</button></div><div id="m"></div></form></div>
- <div class="panel"><div class="panel-head"><h3>Saved ${title}</h3><div class="actions"><button type="button" class="secondary" id="regPrint">Print (date select)</button><button type="button" class="secondary" id="regShare">WhatsApp PDF (date select)</button><span class="pill">${rows.length} records</span></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>${purchase?"Supplier":"Customer"}</th><th>Item</th><th class="num">Total</th><th class="num">${purchase?"Paid":"Received"}</th><th class="num">Bill Balance</th>${purchase?"":`<th class="num">Cost</th><th class="num">Profit</th>`}<th>Action</th></tr></thead><tbody>
+ <div class="panel"><div class="panel-head"><h3>Saved ${title}</h3><div class="actions"><button type="button" class="secondary" id="regPrint">Print (date select)</button><button type="button" class="secondary" id="regShare">WhatsApp PDF (date select)</button><span class="pill">${rows.length} records</span></div></div>${(()=>{const T=sum(rows,"total_amount"),pl=payRows.filter(v=>purchase?v.purchase_id:v.order_id),Pd=r2(sum(pl,"amount")+sum(rows,"paid_amount"));return `<div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))">${card(purchase?"Total Purchase":"Total Sales",fmt(T),"gold")}${card(purchase?"Total Paid":"Total Received",fmt(Pd))}${card("Balance",fmt(T-Pd),"warn")}</div>`+modeCards(purchase?"Paid (all modes)":"Received (all modes)",pl,Pd)})()}<div class="table-wrap"><table><thead><tr><th>Date</th><th>${purchase?"Supplier":"Customer"}</th><th>Item</th><th class="num">Total</th><th class="num">${purchase?"Paid":"Received"}</th><th class="num">Bill Balance</th>${purchase?"":`<th class="num">Cost</th><th class="num">Profit</th>`}<th>Action</th></tr></thead><tbody>
  ${rows.map(x=>{const paid=payRows.filter(v=>purchase?v.purchase_id===x.id:v.order_id===x.id).reduce((a,v)=>a+num(v.amount),num(x.paid_amount));const cost=sum(costRows.filter(c=>c.order_id===x.id),"amount");return `<tr><td>${esc(dmy(x.entry_date))}</td><td>${esc(persons.find(y=>y.id===x.person_id)?.name||"-")}</td><td>${esc(x.item_name)}</td><td class="num">${fmt(x.total_amount)}</td><td class="num">${fmt(paid)}</td><td class="num">${fmt(num(x.total_amount)-paid)}</td>${purchase?"":`<td class="num">${fmt(cost)}</td><td class="num"><b>${fmt(num(x.total_amount)-cost)}</b></td>`}<td><div class="actions"><button type="button" class="secondary" data-bedit="${x.id}">Edit</button><button type="button" class="secondary" data-bprint="${x.id}">Print</button><button type="button" class="secondary" data-bshare="${x.id}">WhatsApp PDF</button>${delBtn("bill",x.id,`data-purchase="${purchase?1:0}"`)}</div></td></tr>`}).join("")||`<tr><td colspan="${purchase?7:9}" class="empty">No records</td></tr>`}</tbody></table></div>
  <p class="hint">Customer / Supplier-ന്റെ മുഴുവൻ നിലവിലെ ബാലൻസ് അവരുടെ പേരിലുള്ള List-ൽ കാണാം. Payment വേറെ Payments പേജിലും രേഖപ്പെടുത്താം.</p></div>`;
  const updateCost=()=>{if(purchase)return;let t=0;document.querySelectorAll(".order-cost-amount").forEach(i=>t+=num(i.value));$("costTotal").textContent=fmt(t);$("profitTotal").textContent=fmt(num($("amount").value)-t)};
@@ -351,7 +354,7 @@ async function transactions(kind){
 /* ---------- payments ---------- */
 async function payments(){
  const [customers,suppliers,rows,orders,purs]=await Promise.all([query("customers","id,name,opening_balance"),query("suppliers","id,name,opening_balance"),query("hsbm_payments"),query("hsbm_orders","id,person_id,total_amount,paid_amount"),query("hsbm_purchases","id,person_id,total_amount,paid_amount")]);
- rows.sort((a,b)=>String(b.entry_date).localeCompare(String(a.entry_date)));
+ newest(rows);
  $("pageContent").innerHTML=pageHead("Payments","Purchase / Order ഇല്ലാതെയും Payment മാത്രം രേഖപ്പെടുത്താം. അധികം നൽകിയ / ലഭിച്ച തുക Advance ആയി ക്രമീകരിക്കും.")+
  `<div class="panel"><h3>Record Payment Only</h3><form id="f"><div class="form-grid">
  <div class="field"><label for="kind">Payment Type</label><select id="kind"><option value="customer">Customer Received</option><option value="supplier">Supplier Paid</option></select></div>
@@ -361,7 +364,7 @@ async function payments(){
  <div class="field"><label for="mode">Payment Mode</label><select id="mode"><option>Cash</option><option>Bank</option><option>UPI</option><option>Cheque</option></select></div>
  <div class="field"><label for="note">Reference / Notes</label><input id="note"></div></div>
  <div id="currentBalance" class="hint"></div><div class="actions" style="margin-top:8px"><button class="primary">Save Payment</button></div><div id="m"></div></form></div>
- <div class="panel"><div class="panel-head"><h3>Payment History</h3><span class="pill">${rows.length} records</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Party</th><th class="num">Amount</th><th>Mode</th><th>Notes</th><th>Action</th></tr></thead><tbody>
+ <div class="panel"><div class="panel-head"><h3>Payment History</h3><span class="pill">${rows.length} records</span></div>${(()=>{const cr=rows.filter(x=>x.party_type==="customer"),sp=rows.filter(x=>x.party_type==="supplier");return `<div class="hint" style="margin:0 0 6px"><b>Received from customers</b></div>`+modeCards("Total Received",cr)+`<div class="hint" style="margin:0 0 6px"><b>Paid to suppliers</b></div>`+modeCards("Total Paid",sp)})()}<div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Party</th><th class="num">Amount</th><th>Mode</th><th>Notes</th><th>Action</th></tr></thead><tbody>
  ${rows.map(x=>`<tr><td>${esc(dmy(x.entry_date))}</td><td>${x.party_type==="customer"?"Received":"Paid"}</td><td>${esc((x.party_type==="customer"?customers:suppliers).find(y=>y.id===x.party_id)?.name||"-")}</td><td class="num">${fmt(x.amount)}</td><td>${esc(x.mode)}</td><td>${esc(x.notes||"")}</td><td>${delBtn("hsbm_payments",x.id)}</td></tr>`).join("")||`<tr><td colspan="7" class="empty">No payments</td></tr>`}</tbody></table></div></div>`;
  const showBal=()=>{const c=$("kind").value==="customer",p=(c?customers:suppliers).find(x=>x.id===$("party").value);if(!p){$("currentBalance").textContent="";return}const n=balanceOf(p,c?orders:purs,rows,c?"customer":"supplier").net;$("currentBalance").textContent=n>=0?`നിലവിലെ ബാലൻസ്: ${fmt(n)}`:`Advance: ${fmt(-n)}`};
  const fill=()=>{const arr=$("kind").value==="customer"?customers:suppliers;$("party").innerHTML=`<option value="">Select</option>`+arr.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("");showBal()};
@@ -373,7 +376,7 @@ async function payments(){
 
 /* ---------- expenses ---------- */
 async function expenses(){
- const rows=await query("hsbm_expenses");rows.sort((a,b)=>String(b.entry_date).localeCompare(String(a.entry_date)));
+ const rows=await query("hsbm_expenses");newest(rows);
  $("pageContent").innerHTML=pageHead("Expenses","ദിവസേനയുള്ള ചെലവുകൾ രേഖപ്പെടുത്തുക.")+
  `<div class="panel"><h3>Add Expense</h3><form id="f"><div class="form-grid">
  <div class="field"><label for="date">Date</label><input id="date" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" class="date-input" value="${dmy(today())}"></div>
@@ -382,7 +385,7 @@ async function expenses(){
  ${money("amount","Amount (₹) *")}
  <div class="field"><label for="mode">Paid From</label><select id="mode"><option>Cash</option><option>Bank</option><option>UPI</option></select></div></div>
  <div class="actions"><button class="primary">Save Expense</button></div><div id="m"></div></form></div>
- <div class="panel"><div class="panel-head"><h3>Expense List</h3><span class="pill">Total ${fmt(sum(rows,"amount"))}</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th class="num">Amount</th><th>Mode</th><th>Action</th></tr></thead><tbody>
+ <div class="panel"><div class="panel-head"><h3>Expense List</h3><span class="pill">Total ${fmt(sum(rows,"amount"))}</span></div>${modeCards("Total Expenses",rows,undefined,["Cash","Bank","UPI"])}<div class="table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th class="num">Amount</th><th>Mode</th><th>Action</th></tr></thead><tbody>
  ${rows.map(x=>`<tr><td>${esc(dmy(x.entry_date))}</td><td>${esc(x.category)}</td><td>${esc(x.description)}</td><td class="num">${fmt(x.amount)}</td><td>${esc(x.mode)}</td><td>${delBtn("hsbm_expenses",x.id)}</td></tr>`).join("")||`<tr><td colspan="6" class="empty">No expenses</td></tr>`}</tbody></table></div></div>`;
  $("f").onsubmit=async e=>{e.preventDefault();busy(e.target,true);try{const amt=r2(num($("amount").value));if(amt<=0)throw Error("Amount നൽകുക.");await insert("hsbm_expenses",{entry_date:iso($("date").value),category:$("cat").value,description:$("desc").value.trim(),amount:amt,mode:$("mode").value});await expenses()}catch(x){msg("m",x.message,false);busy(e.target,false)}};
  bindDelete(expenses)
@@ -391,7 +394,7 @@ async function expenses(){
 /* ---------- cash & bank ---------- */
 async function cash(){
  const [rows,pays,exps]=await Promise.all([query("hsbm_cash_entries"),query("hsbm_payments","party_type,amount,mode"),query("hsbm_expenses","amount,mode")]);
- rows.sort((a,b)=>String(b.entry_date).localeCompare(String(a.entry_date)));
+ newest(rows);
  const acct=m=>m==="Cheque"?"Bank":m;
  const bal=a=>r2(rows.filter(x=>x.account===a).reduce((s,x)=>s+(x.entry_type==="Deposit"?1:-1)*num(x.amount),0)
   +pays.filter(x=>acct(x.mode)===a).reduce((s,x)=>s+(x.party_type==="customer"?1:-1)*num(x.amount),0)-exps.filter(x=>acct(x.mode)===a).reduce((s,x)=>s+num(x.amount),0));

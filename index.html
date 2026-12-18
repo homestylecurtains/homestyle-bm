@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14302f">
+<meta name="theme-color" content="#102d2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="HomeStyle BM">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <title>HomeStyle BM</title>
 <style>
 :root{--ink:#14302f;--ink2:#1d4443;--accent:#0f6b68;--brass:#b08a3e;--bg:#f2f4f4;--card:#fff;--text:#1f2a2a;--muted:#6b7878;--border:#dde3e3;--green:#13795b;--red:#c23b45;--amber:#9a6b12}
@@ -43,22 +49,35 @@ th{color:var(--muted);background:#f7f9f9;font-size:12px;font-weight:600;position
 @media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:none}.main{margin-left:0}.menu-toggle{display:block}.topbar{padding:12px 14px}.content{padding:14px 12px}.form-grid{grid-template-columns:1fr}.cards{gap:9px}.card{padding:12px}.card-value{font-size:19px}}
 </style>
+<link rel="stylesheet" href="./theme.css">
 </head>
 <body>
-<section id="loginScreen" class="login-screen hidden"><div class="login-card"><h2>HomeStyle BM</h2><p class="muted">BUSINESS MANAGER</p>
-<form id="loginForm"><label for="email">Email address</label><input id="email" type="email" required autocomplete="username"><label for="password">Password</label><input id="password" type="password" required autocomplete="current-password"><button class="primary" id="loginBtn" style="width:100%">Sign in</button><div id="loginMessage" class="status red"></div></form></div></section>
+<div class="boot-screen" id="bootScreen"><div><img src="./icon-192.png" alt=""><p><b>HomeStyle BM</b></p><p id="bootMessage">Connecting securely…</p><button class="secondary hidden" id="retryBoot" onclick="location.reload()">Retry</button></div></div>
+<div class="connectivity-banner hidden" id="offlineBanner" role="status">You're offline. Connect to the internet to access your business records.</div>
+<div class="sidebar-backdrop hidden" id="sidebarBackdrop"></div>
+<section id="loginScreen" class="login-screen hidden"><div class="login-card"><img class="login-logo" src="./icon-192.png" alt=""><h2>HomeStyle BM</h2><p class="muted">BUSINESS MANAGER</p>
+<form id="loginForm"><label for="email">Email address</label><input id="email" type="email" required autocomplete="username"><label for="password">Password</label><input id="password" type="password" required autocomplete="current-password"><button class="primary" id="loginBtn" style="width:100%">Sign in</button><div id="loginMessage" class="status red"></div></form><button type="button" class="secondary login-install" data-install>↓ Install HomeStyle BM</button></div></section>
 
 <section id="appScreen" class="app hidden">
-<aside class="sidebar" id="sidebar"><div class="brand"><strong>HomeStyle BM</strong><small>BUSINESS MANAGER</small></div>
+<aside class="sidebar" id="sidebar"><div class="brand"><img src="./icon-192.png" alt=""><div><strong>HomeStyle BM</strong><small>BUSINESS MANAGER</small></div></div>
 <div class="nav-label">MAIN MENU</div>
-<button class="nav-btn active" data-page="dashboard">▦ Dashboard</button><button class="nav-btn" data-page="customers">♙ Customers</button><button class="nav-btn" data-page="suppliers">♧ Suppliers</button>
+<button class="nav-btn active" data-page="dashboard"><span class="nav-icon" aria-hidden="true">▦</span> Dashboard</button><button class="nav-btn" data-page="customers"><span class="nav-icon" aria-hidden="true">♙</span> Customers</button><button class="nav-btn" data-page="suppliers"><span class="nav-icon" aria-hidden="true">♧</span> Suppliers</button>
 <div class="nav-label">BUSINESS</div>
-<button class="nav-btn" data-page="orders">▤ Orders / Sales</button><button class="nav-btn" data-page="purchases">▣ Purchases</button><button class="nav-btn" data-page="products">◇ Products & Rates</button><button class="nav-btn" data-page="expenses">↗ Expenses</button><button class="nav-btn" data-page="payments">₹ Payments</button>
+<button class="nav-btn" data-page="orders"><span class="nav-icon" aria-hidden="true">▤</span> Orders / Sales</button><button class="nav-btn" data-page="purchases"><span class="nav-icon" aria-hidden="true">▣</span> Purchases</button><button class="nav-btn" data-page="products"><span class="nav-icon" aria-hidden="true">◇</span> Products & Rates</button><button class="nav-btn" data-page="expenses"><span class="nav-icon" aria-hidden="true">↗</span> Expenses</button><button class="nav-btn" data-page="payments"><span class="nav-icon" aria-hidden="true">₹</span> Payments</button>
 <div class="nav-label">ACCOUNTS & REPORTS</div>
-<button class="nav-btn" data-page="cash">▱ Cash & Bank</button><button class="nav-btn" data-page="reports">▥ Reports</button>
-<div style="margin-top:26px;border-top:1px solid #ffffff25;padding-top:10px"><button class="nav-btn" id="logoutBtn">⇥ Logout</button></div></aside>
-<main class="main"><header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button><h3 id="topTitle">Dashboard</h3></div><div class="muted" id="userEmail" style="font-size:12px"></div></header><div class="content" id="pageContent"></div></main></section>
+<button class="nav-btn" data-page="cash"><span class="nav-icon" aria-hidden="true">▱</span> Cash & Bank</button><button class="nav-btn" data-page="reports"><span class="nav-icon" aria-hidden="true">▥</span> Reports</button>
+<div class="nav-foot"><div class="nav-footer-inner"><button type="button" class="nav-btn nav-install" data-install><span class="nav-icon" aria-hidden="true">↓</span> Install App</button><button class="nav-btn" id="logoutBtn"><span class="nav-icon" aria-hidden="true">⇥</span> Logout</button></div></div></aside>
+<main class="main"><header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button><h3 id="topTitle">Dashboard</h3></div><div class="top-actions"><button class="secondary install-action" type="button" data-install>↓ Install App</button><div class="user-chip"><span class="avatar" aria-hidden="true">HS</span><div class="muted" id="userEmail" style="font-size:12px"></div></div></div></header><div class="content" id="pageContent"></div></main></section>
 
+<dialog class="install-dialog" id="installDialog">
+<img class="dialog-logo" src="./icon-192.png" alt="">
+<h2>Install HomeStyle BM</h2>
+<p id="installStatus"></p>
+<ul><li><b>Android:</b> Open in Chrome, tap ⋮, then Install app or Add to Home screen.</li><li><b>iPhone / iPad:</b> Open in Safari, tap Share, then Add to Home Screen.</li><li><b>Windows / Mac:</b> Open in Chrome or Edge, use the install icon in the address bar or the browser menu.</li></ul>
+<p class="muted">Internet is needed to sign in, view records and save changes.</p>
+<div class="actions"><button class="primary" type="button" id="closeInstall">Close</button></div>
+</dialog>
+<script src="./app-shell.js"></script>
 <script type="module">
 import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
 const db=createClient("https://sqlmqmvotihyodimpjil.supabase.co","sb_publishable_Qg2-9G-TRIGoinbrKa5KIg_kd5i4zSU");
@@ -77,13 +96,13 @@ const num=v=>{const n=parseFloat(String(v??"").replace(/,/g,""));return isFinite
 const r2=n=>Math.round(n*100)/100;
 const sum=(a,k)=>a.reduce((s,x)=>s+num(x[k]),0);
 const msg=(id,t,ok=true)=>{const e=$(id);if(e){e.textContent=t;e.className="status "+(ok?"green":"red")}};
-const card=(k,v,cls="")=>`<div class="card ${cls}"><div class="card-label">${k}</div><div class="card-value">${v}</div></div>`;
+const card=(k,v,cls="")=>{const icon=/customer|supplier/i.test(k)?"♙":/profit|sales|received/i.test(k)?"↗":/order|purchase/i.test(k)?"▤":/expense|cost|paid/i.test(k)?"↘":/cash|bank|upi|cheque|balance|payment|total|advance/i.test(k)?"₹":"◇";return `<div class="card ${cls}"><span class="card-icon" aria-hidden="true">${icon}</span><div class="card-label">${k}</div><div class="card-value">${v}</div></div>`};
 const pageHead=(t,d)=>`<h2 class="page-title">${t}</h2><p class="page-desc">${d}</p>`;
 const money=(id,label,extra="")=>`<div class="field"><label for="${id}">${label}</label><input id="${id}" class="money-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter amount">${extra}</div>`;
 
 /* ---------- auth & navigation ---------- */
-function showLogin(){user=null;$("loginScreen").classList.remove("hidden");$("appScreen").classList.add("hidden")}
-function showApp(u){user=u;$("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");$("userEmail").textContent=u.email||"";openPage("dashboard")}
+function showLogin(){window.hsbmReady?.();user=null;$("loginScreen").classList.remove("hidden");$("appScreen").classList.add("hidden")}
+function showApp(u){window.hsbmReady?.();user=u;$("loginScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");$("userEmail").textContent=u.email||"";openPage("dashboard")}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginBtn").disabled=true;$("loginMessage").textContent="";try{const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;showApp(data.user)}catch(x){$("loginMessage").textContent=x.message}finally{$("loginBtn").disabled=false}});
 const {data:{session}}=await db.auth.getSession();
 if(session?.user)showApp(session.user);else showLogin();
@@ -202,7 +221,7 @@ async function dashboard(){
  const due=(list,bills,type)=>r2(list.reduce((a,x)=>a+Math.max(0,balanceOf(x,bills,pay,type).net),0));
  $("pageContent").innerHTML=pageHead("Business Overview","Homestyle Curtains – business summary")+
  `<div class="cards">${card("Customers",c.length)}${card("Suppliers",sup.length)}${card("Sales Orders",o.length)}${card("Purchases",p.length)}${card("Customer Balance Due",fmt(due(c,o,"customer")),"warn")}${card("Supplier Balance Due",fmt(due(sup,p,"supplier")),"warn")}${card("Purchase Total",fmt(sum(p,"total_amount")),"gold")}${card("Expenses",fmt(sum(ex,"amount")),"gold")}</div>
- <div class="panel"><b>Quick Access</b><p class="muted">Purchase മാത്രം, Payment മാത്രം, Order മാത്രം, Customer Payment എന്നിവ വേർതിരിച്ച് രേഖപ്പെടുത്താം.</p></div>`
+ <div class="panel"><div class="panel-head"><h3>Quick Access</h3></div><div class="quick-grid"><button class="secondary quick-btn" type="button" data-quick="orders"><span>＋</span>New Order</button><button class="secondary quick-btn" type="button" data-quick="purchases"><span>▣</span>New Purchase</button><button class="secondary quick-btn" type="button" data-quick="payments"><span>₹</span>Record Payment</button><button class="secondary quick-btn" type="button" data-quick="expenses"><span>↗</span>Add Expense</button></div></div>`
 }
 
 /* ---------- customers / suppliers ---------- */

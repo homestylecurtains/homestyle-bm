@@ -94,6 +94,14 @@ const MODES=["Cash","Bank","UPI","Cheque"];
 const modeCards=(label,list,total,modes=MODES)=>`<div class="cards" style="grid-template-columns:repeat(${modes.length+1},minmax(0,1fr))">${card(label,fmt(total??list.reduce((a,x)=>a+Number(x.amount||0),0)),"gold")}${modes.map(m=>card(m,fmt(list.filter(x=>(x.mode||"Cash")===m).reduce((a,x)=>a+Number(x.amount||0),0)))).join("")}</div>`;
 const num=v=>{const n=parseFloat(String(v??"").replace(/,/g,""));return isFinite(n)?n:0};
 const r2=n=>Math.round(n*100)/100;
+const billTotals=(value,roundOff)=>{
+ const text=String(value??"").trim();
+ if(!/^\d+(?:\.\d{0,2})?$/.test(text))return null;
+ const base=r2(Number(text));if(!Number.isFinite(base)||base<=0)return null;
+ const total=roundOff?Math.round(base):base;
+ return {base,total,adjustment:r2(total-base)};
+};
+const enteredNumber=v=>v===null||v===undefined||v===""?"":String(v);
 const sum=(a,k)=>a.reduce((s,x)=>s+num(x[k]),0);
 const msg=(id,t,ok=true)=>{const e=$(id);if(e){e.textContent=t;e.className="status "+(ok?"green":"red")}};
 const card=(k,v,cls="")=>{const icon=/customer|supplier/i.test(k)?"♙":/profit|sales|received/i.test(k)?"↗":/order|purchase/i.test(k)?"▤":/expense|cost|paid/i.test(k)?"↘":/cash|bank|upi|cheque|balance|payment|total|advance/i.test(k)?"₹":"◇";return `<div class="card ${cls}"><span class="card-icon" aria-hidden="true">${icon}</span><div class="card-label">${k}</div><div class="card-value">${v}</div></div>`};
@@ -110,7 +118,7 @@ db.auth.onAuthStateChange((ev,s)=>{if(ev==="SIGNED_OUT"||!s)showLogin()});
 $("logoutBtn").onclick=async()=>{const {error}=await db.auth.signOut();if(error)alert(error.message)};
 $("menuToggle").onclick=()=>$("sidebar").classList.toggle("open");
 document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav-btn[data-page]").forEach(x=>x.classList.toggle("active",x===b));$("sidebar").classList.remove("open");openPage(b.dataset.page)}));
-document.addEventListener("input",e=>{if(e.target.matches(".date-input")){const d=e.target.value.replace(/\D/g,"").slice(0,8);e.target.value=d.length>4?d.slice(0,2)+"-"+d.slice(2,4)+"-"+d.slice(4):d.length>2?d.slice(0,2)+"-"+d.slice(2):d;return}if(!e.target.matches(".money-input"))return;let v=e.target.value.replace(/[^0-9.]/g,"");const d=v.indexOf(".");if(d!==-1)v=v.slice(0,d+1)+v.slice(d+1).replace(/\./g,"").slice(0,2);if(v.startsWith("."))v="0"+v;e.target.value=v});
+document.addEventListener("input",e=>{if(e.target.matches(".date-input")){const d=e.target.value.replace(/\D/g,"").slice(0,8);e.target.value=d.length>4?d.slice(0,2)+"-"+d.slice(2,4)+"-"+d.slice(4):d.length>2?d.slice(0,2)+"-"+d.slice(2):d;return}if(!e.target.matches(".money-input"))return;let v=e.target.value.replace(/[^0-9.]/g,"");const d=v.indexOf(".");if(d!==-1)v=v.slice(0,d+1)+v.slice(d+1).replace(/\./g,"").slice(0,2);if(v.startsWith("."))v="0"+v;e.target.value=v},true);
 
 /* ---------- data helpers ---------- */
 async function query(table,select="*"){const {data,error}=await db.from(table).select(select).eq("owner_id",user.id);if(error)throw error;return data||[]}
@@ -246,7 +254,7 @@ async function people(type){
   const id=$("editId").value;
   if(id){const {error}=await db.from(table).update(rec).eq("id",id).eq("owner_id",user.id);if(error)throw error}else await insert(table,rec);
   await people(type)}catch(x){msg("formMsg",x.message,false);busy(e.target,false)}};
- $("pageContent").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const x=rows.find(z=>z.id===b.dataset.edit);if(!x)return;$("editId").value=x.id;$("name").value=x.name||"";$("phone").value=x.phone||"";$("address").value=x.address||"";$("opening").value=num(x.opening_balance)?x.opening_balance:"";$("balanceDate").value=dmy(x.opening_balance_date||"");$("notes").value=x.notes||"";$("personFormTitle").textContent="Edit "+title;$("personSave").textContent="Update "+title;window.scrollTo({top:0,behavior:"smooth"})});
+ $("pageContent").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const x=rows.find(z=>z.id===b.dataset.edit);if(!x)return;$("editId").value=x.id;$("name").value=x.name||"";$("phone").value=x.phone||"";$("address").value=x.address||"";$("opening").value=enteredNumber(x.opening_balance);$("balanceDate").value=dmy(x.opening_balance_date||"");$("notes").value=x.notes||"";$("personFormTitle").textContent="Edit "+title;$("personSave").textContent="Update "+title;window.scrollTo({top:0,behavior:"smooth"})});
  $("pageContent").querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{const x=rows.find(z=>z.id===b.dataset.delete);if(!x||!confirm(`Delete ${x.name}? This cannot be undone.`))return;try{await remove(table,x.id);await people(type)}catch(err){alert("ഇടപാടുകൾ ബന്ധിപ്പിച്ചിരിക്കുന്നതിനാൽ Delete തടഞ്ഞു.\n"+err.message)}});
  $("pageContent").querySelectorAll("[data-print],[data-share]").forEach(b=>b.onclick=async()=>{const x=rows.find(z=>z.id===(b.dataset.print||b.dataset.share));if(!x)return;const opt=await askRange(customer);if(!opt)return;const doc=statementDoc(x,pt,bills,pays,opt);if(b.dataset.print)printHtml(doc.html);else shareDoc(b,doc,`${x.name}-statement`,x.phone)});
  $("pageContent").querySelectorAll("[data-summary]").forEach(b=>b.onclick=()=>{
@@ -300,7 +308,7 @@ async function products(){
   if(rows.some(x=>x.id!==id&&(x.category||"").toLowerCase()===rec.category.toLowerCase()&&x.name.toLowerCase()===rec.name.toLowerCase()))throw Error("ഈ Item ഇതിനകം ഈ Category-ൽ ഉണ്ട്.");
   if(id){const {error}=await db.from("hsbm_products").update(rec).eq("id",id).eq("owner_id",user.id);if(error)throw error}else await insert("hsbm_products",rec);
   await products()}catch(x){msg("productMsg",x.message,false);busy(e.target,false)}};
- $("pageContent").querySelectorAll("[data-pedit]").forEach(b=>b.onclick=()=>{const x=rows.find(z=>z.id===b.dataset.pedit);$("productId").value=x.id;$("pcatIn").value=x.category||"";$("pname").value=x.name;$("unit").value=x.unit;$("buy").value=num(x.purchase_rate)||"";$("sell").value=num(x.sales_rate)||"";$("productFormTitle").textContent="Edit Item";$("productSave").textContent="Update Item";window.scrollTo({top:0,behavior:"smooth"})});
+ $("pageContent").querySelectorAll("[data-pedit]").forEach(b=>b.onclick=()=>{const x=rows.find(z=>z.id===b.dataset.pedit);$("productId").value=x.id;$("pcatIn").value=x.category||"";$("pname").value=x.name;$("unit").value=x.unit;$("buy").value=enteredNumber(x.purchase_rate);$("sell").value=enteredNumber(x.sales_rate);$("productFormTitle").textContent="Edit Item";$("productSave").textContent="Update Item";window.scrollTo({top:0,behavior:"smooth"})});
  $("saveRates").onclick=async()=>{const btn=$("saveRates");btn.disabled=true;try{
   const ch={};document.querySelectorAll(".rate-in").forEach(i=>{const x=rows.find(z=>z.id===i.dataset.id),v=r2(num(i.value));if(x&&v!==r2(num(x[i.dataset.f])))(ch[x.id]=ch[x.id]||{})[i.dataset.f]=v});
   const ids=Object.keys(ch);if(!ids.length){msg("ratesMsg","മാറ്റങ്ങൾ ഒന്നുമില്ല.",false);btn.disabled=false;return}
@@ -327,33 +335,58 @@ async function transactions(kind){
  <div class="field"><label for="pcat">Category</label><select id="pcat"><option value="">All / Select category</option>${catsOf(productsList).map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("")}</select></div>
  <div class="field"><label for="productSearch">Item (Price List)</label><input id="productSearch" list="productOptions" placeholder="Select or type a new item" autocomplete="off"><datalist id="productOptions"></datalist><div class="hint">Category തിരഞ്ഞെടുത്താൽ അതിലെ Items ഇവിടെ വരും. പുതിയ പേര് നേരിട്ട് ടൈപ്പ് ചെയ്യാം.</div></div>
  <div class="field"><label for="item">Item Name / Work Description</label><input id="item" placeholder="ഉദാ: Zebra Blind / Curtain Work"></div>
- <div class="field"><label for="qty">Quantity</label><input id="qty" type="number" min=".001" step=".001" value="1" required></div>
+ <div class="field"><label for="qty">Quantity</label><input id="qty" type="number" min=".001" step=".001" placeholder="Enter quantity" required></div>
  <div class="field"><label for="unit">Unit</label><input id="unit" value="Nos"></div>
  ${money("rate",(purchase?"Purchase Rate":"Customer Sales Rate")+" (₹)")}
  <div class="field"><label for="amount">${purchase?"Purchase Bill Amount":"Customer Order / Invoice Amount"} (₹)</label><input id="amount" class="money-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Rate നൽകിയാൽ auto; അല്ലെങ്കിൽ total നൽകുക"></div>
+ <div class="field"><label for="roundOff">Round Off</label><select id="roundOff"><option value="no" selected>No – Keep exact amount</option><option value="yes">Yes – Nearest rupee</option></select></div>
+ <div class="field"><label for="finalBillAmount">Final Bill Amount (₹)</label><input id="finalBillAmount" type="text" readonly placeholder="Final amount" aria-describedby="roundAdjustment"><div class="hint" id="roundAdjustment" aria-live="polite"></div></div>
  ${money("paid",purchase?"Paid Now (optional)":"Received Now (optional)",`<div class="hint">ബിൽ തുകയേക്കാൾ കൂടുതലായാലും നൽകാം. അധികം തുക Advance ആയി ക്രമീകരിക്കും.</div>`)}
  <div class="field"><label for="mode">Payment Mode</label><select id="mode"><option>Cash</option><option>Bank</option><option>UPI</option><option>Cheque</option></select></div>
  <div class="field"><label for="notes">Notes</label><input id="notes"></div></div>
- ${purchase?"":`<div class="panel sub"><div class="panel-head"><h3>Order Cost Breakdown – ഓരോ ചെലവും വേർതിരിച്ച്</h3><button type="button" class="secondary" id="addCost">+ Add Cost</button></div><div class="hint">PVC, Bamboo, Accessories, Motor, Labour, Installation, Transport തുടങ്ങിയ ചെലവുകൾ ഓരോന്നായി ചേർക്കാം.</div><div id="costRows"></div><div class="cards" style="margin:12px 0 0;grid-template-columns:repeat(2,1fr)">${card("Total Order Cost",`<span id="costTotal">₹0.00</span>`)}${card("Estimated Net Profit",`<span id="profitTotal">₹0.00</span>`,"gold")}</div></div>`}
+ ${purchase?"":`<div class="panel sub"><div class="panel-head"><h3>Order Cost Breakdown – ഓരോ ചെലവും വേർതിരിച്ച്</h3><button type="button" class="secondary" id="addCost">+ Add Cost</button></div><div class="hint">PVC, Bamboo, Accessories, Motor, Labour, Installation, Transport തുടങ്ങിയ ചെലവുകൾ ഓരോന്നായി ചേർക്കാം.</div><div id="costRows"></div><div class="cards" style="margin:12px 0 0;grid-template-columns:repeat(2,1fr)">${card("Total Order Cost",`<span id="costTotal">—</span>`)}${card("Estimated Net Profit",`<span id="profitTotal">—</span>`,"gold")}</div></div>`}
  <div class="actions"><button class="primary" id="saveBtn">Save ${purchase?"Purchase":"Order"}</button><button type="button" class="secondary" id="cancelEdit">Cancel / Clear</button></div><div id="m"></div></form></div>
  <div class="panel"><div class="panel-head"><h3>Saved ${title}</h3><div class="actions"><button type="button" class="secondary" id="regPrint">Print (date select)</button><button type="button" class="secondary" id="regShare">WhatsApp PDF (date select)</button><span class="pill">${rows.length} records</span></div></div>${(()=>{const T=sum(rows,"total_amount"),pl=payRows.filter(v=>purchase?v.purchase_id:v.order_id),Pd=r2(sum(pl,"amount")+sum(rows,"paid_amount"));return `<div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))">${card(purchase?"Total Purchase":"Total Sales",fmt(T),"gold")}${card(purchase?"Total Paid":"Total Received",fmt(Pd))}${card("Balance",fmt(T-Pd),"warn")}</div>`+modeCards(purchase?"Paid (all modes)":"Received (all modes)",pl,Pd)})()}<div class="table-wrap"><table><thead><tr><th>Date</th><th>${purchase?"Supplier":"Customer"}</th><th>Item</th><th class="num">Total</th><th class="num">${purchase?"Paid":"Received"}</th><th class="num">Bill Balance</th>${purchase?"":`<th class="num">Cost</th><th class="num">Profit</th>`}<th>Action</th></tr></thead><tbody>
  ${rows.map(x=>{const paid=payRows.filter(v=>purchase?v.purchase_id===x.id:v.order_id===x.id).reduce((a,v)=>a+num(v.amount),num(x.paid_amount));const cost=sum(costRows.filter(c=>c.order_id===x.id),"amount");return `<tr><td>${esc(dmy(x.entry_date))}</td><td>${esc(persons.find(y=>y.id===x.person_id)?.name||"-")}</td><td>${esc(x.item_name)}</td><td class="num">${fmt(x.total_amount)}</td><td class="num">${fmt(paid)}</td><td class="num">${fmt(num(x.total_amount)-paid)}</td>${purchase?"":`<td class="num">${fmt(cost)}</td><td class="num"><b>${fmt(num(x.total_amount)-cost)}</b></td>`}<td><div class="actions"><button type="button" class="secondary" data-bedit="${x.id}">Edit</button><button type="button" class="secondary" data-bprint="${x.id}">Print</button><button type="button" class="secondary" data-bshare="${x.id}">WhatsApp PDF</button>${delBtn("bill",x.id,`data-purchase="${purchase?1:0}"`)}</div></td></tr>`}).join("")||`<tr><td colspan="${purchase?7:9}" class="empty">No records</td></tr>`}</tbody></table></div>
  <p class="hint">Customer / Supplier-ന്റെ മുഴുവൻ നിലവിലെ ബാലൻസ് അവരുടെ പേരിലുള്ള List-ൽ കാണാം. Payment വേറെ Payments പേജിലും രേഖപ്പെടുത്താം.</p></div>`;
- const updateCost=()=>{if(purchase)return;let t=0;document.querySelectorAll(".order-cost-amount").forEach(i=>t+=num(i.value));$("costTotal").textContent=fmt(t);$("profitTotal").textContent=fmt(num($("amount").value)-t)};
- const calc=()=>{const v=num($("qty").value)*num($("rate").value);if(num($("rate").value)>0)$("amount").value=v?r2(v).toFixed(2):"";updateCost()};$("amount").addEventListener("input",updateCost);
+ let amountSource="empty";
+ const getBill=()=>billTotals($("amount").value,$("roundOff").value==="yes");
+ const updateCost=()=>{
+  if(purchase)return;
+  const inputs=[...document.querySelectorAll(".order-cost-amount")],t=r2(inputs.reduce((sum,i)=>sum+num(i.value),0)),bill=getBill();
+  $("costTotal").textContent=inputs.some(i=>i.value.trim()!=="")?fmt(t):"—";
+  $("profitTotal").textContent=bill?fmt(r2(bill.total-t)):"—";
+ };
+ const syncBill=()=>{
+  const bill=getBill();
+  $("finalBillAmount").value=bill?bill.total.toFixed(2):"";
+  const delta=bill?.adjustment;
+  $("roundAdjustment").textContent=bill&&$("roundOff").value==="yes"?(bill.total<=0?"Choose No to keep a positive bill amount.":delta===0?"No adjustment needed.":"Round-off adjustment: "+(delta>0?"+":"−")+fmt(Math.abs(delta))):"";
+  updateCost();
+ };
+ const calc=()=>{
+  const qty=num($("qty").value),rate=num($("rate").value);
+  if(qty>0&&rate>0){$("amount").value=r2(qty*rate).toFixed(2);amountSource="auto";}
+  else if(amountSource==="auto"){$("amount").value="";amountSource="empty";}
+  syncBill();
+ };
+ $("amount").addEventListener("input",()=>{amountSource=$("amount").value.trim()?"manual":"empty";syncBill()});
+ $("roundOff").addEventListener("change",syncBill);
  const addCost=(c)=>{const w=document.createElement("div");w.className="form-grid cost-row";w.style.cssText="border-bottom:1px solid var(--border);padding:10px 0;align-items:end";
   w.innerHTML=`<div class="field"><label>Cost Category</label><input class="order-cost-category" list="costCategories" placeholder="PVC / Bamboo / Accessories"><datalist id="costCategories"><option>PVC</option><option>Bamboo</option><option>Accessories</option><option>Motor</option><option>Labour</option><option>Installation</option><option>Transport</option><option>Other</option></datalist></div><div class="field"><label>Description</label><input class="order-cost-description" placeholder="Details"></div><div class="field"><label>Cost Amount (₹)</label><input class="order-cost-amount money-input" type="text" inputmode="decimal" placeholder="Enter amount"></div><div class="field" style="grid-column:1/-1;margin:0"><button type="button" class="danger remove-cost">Remove</button></div>`;
-  $("costRows").appendChild(w);if(c){w.querySelector(".order-cost-category").value=c.category||"";w.querySelector(".order-cost-description").value=c.description||"";w.querySelector(".order-cost-amount").value=num(c.amount)||""}w.querySelector(".order-cost-amount").addEventListener("input",updateCost);w.querySelector(".remove-cost").onclick=()=>{w.remove();updateCost()}};
+  $("costRows").appendChild(w);if(c){w.querySelector(".order-cost-category").value=c.category||"";w.querySelector(".order-cost-description").value=c.description||"";w.querySelector(".order-cost-amount").value=enteredNumber(c.amount)}w.querySelector(".order-cost-amount").addEventListener("input",updateCost);w.querySelector(".remove-cost").onclick=()=>{w.remove();updateCost()}};
  $("qty").oninput=calc;$("rate").oninput=calc;
  const fillOpts=()=>{const c=$("pcat").value;$("productOptions").innerHTML=productsList.filter(x=>!c||x.category===c).map(x=>`<option value="${esc(x.name)}"></option>`).join("")};
  $("pcat").onchange=()=>{$("productSearch").value="";fillOpts()};fillOpts();
  $("productSearch").oninput=()=>{const v=$("productSearch").value.trim(),c=$("pcat").value,s=productsList.find(x=>x.name.toLowerCase()===v.toLowerCase()&&(!c||x.category===c));if(s){$("item").value=(s.category?s.category+" - ":"")+s.name;$("unit").value=s.unit||"Nos";const r=num(purchase?s.purchase_rate:s.sales_rate);$("rate").value=r?r:"";calc()}else if(v)$("item").value=(c?c+" - ":"")+v};
  if(!purchase){$("addCost").onclick=()=>addCost();addCost()}
  $("f").onsubmit=async e=>{e.preventDefault();busy(e.target,true);let newId=null;try{
-  const personId=$("person").value,total=r2(num($("amount").value)),paid=r2(num($("paid").value));
+  const personId=$("person").value,bill=getBill(),quantity=num($("qty").value),paid=r2(num($("paid").value));
   if(!personId)throw Error((purchase?"Supplier":"Customer")+" തിരഞ്ഞെടുക്കുക.");
-  if(total<=0)throw Error("Purchase / Order തുക നൽകുക (Rate നൽകിയാൽ തുക സ്വയം വരും). Payment നൽകേണ്ടതില്ല.");
-  const rec={person_id:personId,entry_date:iso($("date").value),item_name:$("item").value.trim()||$("productSearch").value.trim()||"General item",quantity:num($("qty").value),unit:$("unit").value,rate:num($("rate").value)||(num($("qty").value)?r2(total/num($("qty").value)):0),total_amount:total,paid_amount:0,notes:$("notes").value.trim()||null,owner_id:user.id};
+  if(quantity<=0)throw Error("Quantity നൽകുക.");
+  if(!bill)throw Error("Purchase / Order തുക നൽകുക (Rate നൽകിയാൽ തുക സ്വയം വരും). Payment നൽകേണ്ടതില്ല.");
+  if(bill.total<=0)throw Error("Round Off No ആക്കുക; Final Bill Amount പൂജ്യത്തിൽ കൂടുതലായിരിക്കണം.");
+  const rec={person_id:personId,entry_date:iso($("date").value),item_name:$("item").value.trim()||$("productSearch").value.trim()||"General item",quantity,unit:$("unit").value,rate:num($("rate").value)||r2(bill.base/quantity),total_amount:bill.total,paid_amount:0,notes:$("notes").value.trim()||null,owner_id:user.id};
   const editId=$("editId").value;
   if(editId){const u={...rec};delete u.paid_amount;delete u.owner_id;const {error}=await db.from(table).update(u).eq("id",editId).eq("owner_id",user.id);if(error)throw error;newId=editId;if(!purchase){const {error:de}=await db.from("hsbm_order_costs").delete().eq("order_id",editId).eq("owner_id",user.id);if(de)throw de}}
   else{const {data,error}=await db.from(table).insert(rec).select("id").single();if(error)throw error;newId=data.id}
@@ -365,7 +398,7 @@ async function transactions(kind){
  const regGo=async share=>{const opt=await askRange(!purchase,persons,true);if(!opt)return;const doc=registerDoc(rows,persons,purchase,payRows,opt);if(share)shareDoc($("regShare"),doc,`${purchase?"Purchases":"Orders"}-${today()}`,doc.phone);else printHtml(doc.html)};
  $("regPrint").onclick=()=>regGo(false);$("regShare").onclick=()=>regGo(true);
  $("cancelEdit").onclick=()=>transactions(kind);
- $("pageContent").querySelectorAll("[data-bedit]").forEach(b=>b.onclick=()=>{const x=rows.find(z=>z.id===b.dataset.bedit);if(!x)return;$("editId").value=x.id;$("person").value=x.person_id;$("date").value=dmy(x.entry_date);$("item").value=x.item_name||"";$("qty").value=x.quantity;$("unit").value=x.unit||"Nos";$("rate").value=num(x.rate)||"";$("amount").value=x.total_amount;$("notes").value=x.notes||"";$("saveBtn").textContent="Update "+(purchase?"Purchase":"Order");if(!purchase){$("costRows").innerHTML="";const cs=costRows.filter(c=>c.order_id===x.id);if(cs.length)cs.forEach(c=>addCost(c));else addCost()}updateCost();window.scrollTo({top:0,behavior:"smooth"})});
+ $("pageContent").querySelectorAll("[data-bedit]").forEach(b=>b.onclick=()=>{const x=rows.find(z=>z.id===b.dataset.bedit);if(!x)return;$("editId").value=x.id;$("person").value=x.person_id;$("date").value=dmy(x.entry_date);$("item").value=x.item_name||"";$("qty").value=enteredNumber(x.quantity);$("unit").value=x.unit||"Nos";$("rate").value=enteredNumber(x.rate);$("amount").value=enteredNumber(x.total_amount);$("roundOff").value="no";amountSource="manual";$("notes").value=x.notes||"";$("saveBtn").textContent="Update "+(purchase?"Purchase":"Order");if(!purchase){$("costRows").innerHTML="";const cs=costRows.filter(c=>c.order_id===x.id);if(cs.length)cs.forEach(c=>addCost(c));else addCost()}syncBill();window.scrollTo({top:0,behavior:"smooth"})});
  $("pageContent").querySelectorAll("[data-bprint],[data-bshare]").forEach(b=>b.onclick=()=>{const id=b.dataset.bprint||b.dataset.bshare,x=rows.find(z=>z.id===id);if(!x)return;const party=persons.find(y=>y.id===x.person_id)||{name:"-"};const paid=payRows.filter(v=>purchase?v.purchase_id===x.id:v.order_id===x.id).reduce((a,v)=>a+num(v.amount),num(x.paid_amount));const doc=billDoc(x,party,purchase,paid);if(b.dataset.bprint)printHtml(doc.html);else shareDoc(b,doc,`${party.name}-${x.entry_date}`,party.phone)});
  bindDelete(()=>transactions(kind))
 }
